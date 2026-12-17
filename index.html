@@ -360,3 +360,1114 @@
     }
 
     .stat-card {
+      background: var(--card-strong);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-value {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .stat-note {
+      font-size: 0.76rem;
+      color: #8b5cf6;
+      margin-top: 4px;
+    }
+
+    /* Tentang + Pilar Konten */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .pillar-card {
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 26px rgba(30, 27, 51, 0.04);
+    }
+
+    .pillar-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .pillar-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .bg-blush { background: linear-gradient(145deg, #fff1f7, #fce7f3); }
+    .bg-lavender { background: linear-gradient(145deg, #f5f3ff, #ede9fe); }
+    .bg-sky { background: linear-gradient(145deg, #f0f9ff, #e0f2fe); }
+    .bg-peach { background: linear-gradient(145deg, #fff7ed, #ffedd5); }
+
+    /* Filter Portofolio */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-strong);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .work-card {
+      background: var(--card-strong);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 48px rgba(109, 40, 217, 0.12);
+    }
+
+    .work-card.hidden {
+      display: none;
+    }
+
+    .work-thumb {
+      height: 180px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .thumb-1 { background: linear-gradient(135deg, #fbcfe8 0%, #e9d5ff 100%); }
+    .thumb-2 { background: linear-gradient(135deg, #bae6fd 0%, #ddd6fe 100%); }
+    .thumb-3 { background: linear-gradient(135deg, #fde68a 0%, #fed7aa 100%); }
+    .thumb-4 { background: linear-gradient(135deg, #c7d2fe 0%, #fbcfe8 100%); }
+    .thumb-5 { background: linear-gradient(135deg, #bbf7d0 0%, #bae6fd 100%); }
+    .thumb-6 { background: linear-gradient(135deg, #fed7aa 0%, #f5d0fe 100%); }
+
+    .thumb-tag {
+      align-self: flex-start;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+    }
+
+    .thumb-format {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: rgba(30, 27, 51, 0.78);
+    }
+
+    .work-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .work-body h3 {
+      font-size: 1.12rem;
+    }
+
+    .work-body p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .work-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .portfolio-link {
+      color: var(--lavender-ink);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .portfolio-link:hover {
+      text-decoration: underline;
+    }
+
+    /* CV Kreatif */
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .cv-block-title {
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      padding-left: 18px;
+      border-left: 3px solid #ddd6fe;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      position: absolute;
+      left: -7px;
+      top: 5px;
+    }
+
+    .timeline-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--lavender-ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.04rem;
+      margin: 3px 0 4px;
+    }
+
+    .timeline-role {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--blush-ink);
+      margin-bottom: 6px;
+    }
+
+    .timeline-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .cv-side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-list li {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .service-badge {
+      font-size: 0.76rem;
+      color: var(--lavender-ink);
+      white-space: nowrap;
+    }
+
+    .cv-note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Kontak & Footer */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(245, 243, 255, 0.9), rgba(252, 231, 243, 0.9));
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      padding: 46px 36px;
+      text-align: center;
+    }
+
+    .contact-card h2 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      margin-bottom: 12px;
+    }
+
+    .contact-card > p {
+      max-width: 540px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+    }
+
+    .email-display {
+      display: inline-block;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 700;
+      color: var(--ink);
+      background: #fff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      margin-bottom: 22px;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .social-pill {
+      text-decoration: none;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .social-pill:hover {
+      transform: translateY(-2px);
+      background: #fff;
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Responsif */
+    @media (max-width: 900px) {
+      .hero {
+        align-items: flex-end;
+        padding-top: 240px;
+        padding-bottom: 56px;
+      }
+      .about-layout,
+      .cv-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-card {
+        padding: 34px 20px;
+      }
+    }
+
+    /* Mode Cetak / Simpan sebagai PDF CV */
+    @media print {
+      #canvas-container,
+      body::before,
+      header,
+      .filter-bar,
+      .cta-row,
+      .portfolio-link,
+      .btn-copy,
+      .social-row {
+        display: none !important;
+      }
+
+      body {
+        background: #fff !important;
+        color: #111 !important;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 16px 0 24px;
+      }
+
+      section {
+        padding: 20px 0;
+      }
+
+      .glass-card,
+      .stat-card,
+      .work-card,
+      .contact-card {
+        background: #fff !important;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        break-inside: avoid;
+      }
+
+      .work-card.hidden {
+        display: flex !important;
+      }
+
+      .gradient-text {
+        color: #111 !important;
+        background: none !important;
+      }
+    }
+  </style>
+
+  <!-- Import Three.js via CDN (tanpa perlu npm install) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Kanvas objek 3D abstrak glossy -->
+  <div id="canvas-container" aria-hidden="true"></div>
+
+  <!-- Navigasi -->
+  <header>
+    <nav>
+      <a href="#top" class="logo">
+        <span class="logo-dot"></span>
+        <span>@vanzasr</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#karya">Karya</a></li>
+        <li><a href="#cv">CV & Media Kit</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+      <a href="#kontak" class="btn-nav">Ajak Collab</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="status-badge">
+            <span class="pulse-dot"></span>
+            Open for Brand Collab &amp; Creative Work &bull; Bandung
+          </div>
+          <p class="hero-name">Halo, aku Vanzanie Salsa Riffansa</p>
+          <h1>
+            Bikin cerita yang <span class="gradient-text">relate, estetik,</span>
+            &amp; nyaman ditonton.
+          </h1>
+          <p>
+            Content creator yang senang berbagi konten pribadi sehari-hari,
+            sekaligus berkolaborasi dengan brand lewat video pendek TikTok &amp;
+            Instagram Reels yang terasa natural.
+          </p>
+          <div class="pill-row">
+            <span class="pill pill-blush">Lifestyle &amp; Daily Vlog</span>
+            <span class="pill pill-lavender">Beauty &amp; Fashion</span>
+            <span class="pill pill-sky">Tech, Review &amp; Edukasi</span>
+            <span class="pill pill-peach">TikTok &amp; Reels</span>
+          </div>
+          <div class="cta-row">
+            <a href="#kontak" class="btn-primary">Ajak Kerja Sama</a>
+            <a href="#karya" class="btn-secondary">Lihat Karya</a>
+            <button type="button" id="print-cv" class="btn-secondary">
+              Simpan CV (PDF)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RINGKASAN MEDIA KIT & TENTANG -->
+    <section id="tentang">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Media Kit &amp; Profil</span>
+          <h2>Sekilas tentang @vanzasr</h2>
+          <p>
+            Ringkasan profil singkat untuk brand, agensi, maupun rekruter yang
+            ingin mengenal gaya berceritaku lebih jauh.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">1.500+</div>
+            <div class="stat-label">Total Followers</div>
+            <div class="stat-note">TikTok &amp; Instagram (@vanzasr)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">4 Pilar</div>
+            <div class="stat-label">Fokus Konten</div>
+            <div class="stat-note">Lifestyle, Beauty, Tech, Storytelling</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">[Isi ER%]</div>
+            <div class="stat-label">Engagement Rate</div>
+            <div class="stat-note">Ganti sesuai analitik terbaru</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">Bandung</div>
+            <div class="stat-label">Domisili</div>
+            <div class="stat-note">Terbuka untuk collab jarak jauh &amp; lokal</div>
+          </div>
+        </div>
+
+        <div class="about-layout">
+          <div class="glass-card">
+            <h3 style="font-size: 1.3rem; margin-bottom: 12px;">Cerita di balik layar</h3>
+            <p style="color: var(--muted); margin-bottom: 14px;">
+              Buatku, konten yang bagus bukan cuma soal tren, tapi soal bagaimana
+              sebuah cerita atau rekomendasi produk bisa terasa seperti obrolan
+              hangat bersama teman. Aku suka memadukan visual yang bersih, alur
+              storytelling ringan, dan informasi yang langsung berguna.
+            </p>
+            <p style="color: var(--muted);">
+              Selain memproduksi konten pribadi secara rutin, aku terbuka untuk
+              proyek <strong>brand partnership</strong>, <strong>review produk</strong>,
+              <strong>pembuatan konten UGC</strong>, serta peran kreatif seperti
+              <em>content creator</em> atau <em>social media specialist</em>.
+            </p>
+          </div>
+
+          <div class="pillars-grid">
+            <div class="pillar-card bg-blush">
+              <h3>Lifestyle &amp; Vlog</h3>
+              <p>Daily vlog, keseharian di Bandung, dan storytelling personal yang hangat.</p>
+            </div>
+            <div class="pillar-card bg-lavender">
+              <h3>Beauty &amp; Fashion</h3>
+              <p>Mix &amp; match outfit, rutinitas perawatan, dan ulasan jujur versi sehari-hari.</p>
+            </div>
+            <div class="pillar-card bg-sky">
+              <h3>Tech &amp; Edukasi</h3>
+              <p>Tips digital, aplikasi bermanfaat, dan review gadget/tools yang mudah dipahami.</p>
+            </div>
+            <div class="pillar-card bg-peach">
+              <h3>Video Pendek</h3>
+              <p>Konten vertikal TikTok &amp; IG Reels dengan hook kuat dan editing rapi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PORTOFOLIO KARYA -->
+    <section id="karya">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Portofolio</span>
+          <h2>Konten Pribadi &amp; Brand Collab</h2>
+          <p>
+            Filter berdasarkan kategori. <em>Catatan: kartu di bawah ini adalah
+            slot contoh—ganti judul, angka views, dan link ke video aslimu.</em>
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter portofolio">
+          <button type="button" class="filter-btn active" data-filter="all">Semua (6)</button>
+          <button type="button" class="filter-btn" data-filter="personal">Konten Pribadi (3)</button>
+          <button type="button" class="filter-btn" data-filter="brand">Brand Collab (3)</button>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- Contoh Konten Pribadi 1 -->
+          <article class="work-card" data-category="personal">
+            <div class="work-thumb thumb-1">
+              <span class="thumb-tag">Konten Pribadi</span>
+              <span class="thumb-format">TikTok / Reels &bull; Daily Vlog</span>
+            </div>
+            <div class="work-body">
+              <h3>[Judul Daily Vlog / Storytelling]</h3>
+              <p>Cerita singkat rutinitas di Bandung dengan transisi halus dan narasi voice-over yang hangat.</p>
+              <div class="work-meta">
+                <span>[Isi Views / Likes]</span>
+                <a class="portfolio-link" href="#kontak">Ganti Link Video &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Contoh Brand Collab 1 -->
+          <article class="work-card" data-category="brand">
+            <div class="work-thumb thumb-2">
+              <span class="thumb-tag">Brand Collab</span>
+              <span class="thumb-format">Instagram Reels &bull; Beauty</span>
+            </div>
+            <div class="work-body">
+              <h3>[Nama Brand Beauty / Skincare]</h3>
+              <p>Integrasi soft-selling dalam rutinitas harian, menonjolkan tekstur produk dan pengalaman pemakaian.</p>
+              <div class="work-meta">
+                <span>[Isi Campaign / Hasil]</span>
+                <a class="portfolio-link" href="#kontak">Ganti Link Video &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Contoh Konten Pribadi 2 -->
+          <article class="work-card" data-category="personal">
+            <div class="work-thumb thumb-3">
+              <span class="thumb-tag">Konten Pribadi</span>
+              <span class="thumb-format">TikTok &bull; Fashion</span>
+            </div>
+            <div class="work-body">
+              <h3>[Judul Outfit / Get Ready With Me]</h3>
+              <p>Inspirasi padu padan kasual dan tips memilih item fashion yang nyaman dipakai seharian.</p>
+              <div class="work-meta">
+                <span>[Isi Views / Likes]</span>
+                <a class="portfolio-link" href="#kontak">Ganti Link Video &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Contoh Brand Collab 2 -->
+          <article class="work-card" data-category="brand">
+            <div class="work-thumb thumb-4">
+              <span class="thumb-tag">Brand Collab</span>
+              <span class="thumb-format">TikTok &bull; Tech &amp; Review</span>
+            </div>
+            <div class="work-body">
+              <h3>[Nama Brand Tech / Aplikasi]</h3>
+              <p>Ulasan fitur secara praktis dan edukatif agar audiens langsung paham manfaatnya dalam kehidupan nyata.</p>
+              <div class="work-meta">
+                <span>[Isi Campaign / Hasil]</span>
+                <a class="portfolio-link" href="#kontak">Ganti Link Video &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Contoh Konten Pribadi 3 -->
+          <article class="work-card" data-category="personal">
+            <div class="work-thumb thumb-5">
+              <span class="thumb-tag">Konten Pribadi</span>
+              <span class="thumb-format">Reels / TikTok &bull; Edukasi</span>
+            </div>
+            <div class="work-body">
+              <h3>[Judul Tips Digital / Edukasi]</h3>
+              <p>Video edukasi singkat berisi tutorial langkah demi langkah yang mudah disimpan dan dibagikan.</p>
+              <div class="work-meta">
+                <span>[Isi Views / Saves]</span>
+                <a class="portfolio-link" href="#kontak">Ganti Link Video &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Contoh Brand Collab 3 -->
+          <article class="work-card" data-category="brand">
+            <div class="work-thumb thumb-6">
+              <span class="thumb-tag">Brand Collab</span>
+              <span class="thumb-format">TikTok / Reels &bull; Lifestyle</span>
+            </div>
+            <div class="work-body">
+              <h3>[Nama Brand Fashion / Lifestyle]</h3>
+              <p>Kampanye storytelling singkat sesuai brief brand, menggabungkan estetika personal dan call-to-action yang natural.</p>
+              <div class="work-meta">
+                <span>[Isi Campaign / Hasil]</span>
+                <a class="portfolio-link" href="#kontak">Ganti Link Video &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CV KREATIF & LAYANAN -->
+    <section id="cv">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">CV Kreatif</span>
+          <h2>Pengalaman, Keahlian &amp; Layanan</h2>
+          <p>
+            Dirancang agar mudah dibaca langsung di web maupun disimpan ke PDF
+            lewat tombol <strong>Simpan CV (PDF)</strong> di atas.
+          </p>
+        </div>
+
+        <div class="cv-grid">
+          <!-- Kolom Kiri: Pengalaman & Pendidikan -->
+          <div class="glass-card">
+            <h3 class="cv-block-title">Pengalaman &amp; Perjalanan</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <span class="timeline-date">Sekarang</span>
+                <h3>Content Creator Independen (@vanzasr)</h3>
+                <div class="timeline-role">TikTok &amp; Instagram Reels &bull; 1.500+ Followers</div>
+                <p>
+                  Merancang ide, menulis naskah, merekam, mengedit, hingga
+                  mempublikasikan konten pribadi seputar lifestyle, daily vlog,
+                  beauty/fashion, serta tech &amp; edukasi.
+                </p>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-date">[Tahun Mulai – Sekarang]</span>
+                <h3>Kolaborasi Brand &amp; Pembuatan Konten Kampanye</h3>
+                <div class="timeline-role">Brand Partnership / Creator</div>
+                <p>
+                  Berkolaborasi dengan beberapa brand dalam pembuatan video
+                  promosi dan review produk sesuai brief, deadline, serta gaya
+                  komunikasi audiens. <em>(Tambahkan daftar nama brand di sini.)</em>
+                </p>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-date">[Tahun]</span>
+                <h3>[Pengalaman Kerja / Organisasi / Freelance Lainnya]</h3>
+                <div class="timeline-role">[Nama Tempat / Posisi]</div>
+                <p>
+                  [Tuliskan 1–2 kalimat pencapaian atau tanggung jawab utamamu
+                  jika ingin ditampilkan pada CV lamaran kerja.]
+                </p>
+              </div>
+            </div>
+
+            <h3 class="cv-block-title" style="margin-top: 32px;">Pendidikan &amp; Pencapaian</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <span class="timeline-date">[Tahun Masuk – Lulus]</span>
+                <h3>[Nama Kampus / Sekolah]</h3>
+                <div class="timeline-role">[Jurusan / Program Studi]</div>
+                <p>[Tambahkan IPK/prestasi/kegiatan relevan jika diperlukan.]</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Skill + Layanan Brand -->
+          <div class="cv-side">
+            <div class="glass-card">
+              <h3 class="cv-block-title">Keahlian Utama</h3>
+              <div class="pill-row" style="margin-bottom: 14px;">
+                <span class="pill pill-lavender">Content Ideation</span>
+                <span class="pill pill-blush">Storytelling</span>
+                <span class="pill pill-sky">Scriptwriting</span>
+                <span class="pill pill-peach">Video Shooting</span>
+                <span class="pill pill-mint">Short-Form Editing</span>
+                <span class="pill pill-lavender">Product Review</span>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--muted);">
+                <strong>Tools:</strong> [Edit sesuai yang kamu pakai, misal:
+                CapCut, Canva, VN, Lightroom, Figma]
+              </p>
+            </div>
+
+            <div class="glass-card">
+              <h3 class="cv-block-title">Format Kolaborasi Brand</h3>
+              <ul class="service-list">
+                <li>
+                  <span>Sponsored TikTok / Reels</span>
+                  <span class="service-badge">Tersedia</span>
+                </li>
+                <li>
+                  <span>Product Review &amp; Edukasi</span>
+                  <span class="service-badge">Tersedia</span>
+                </li>
+                <li>
+                  <span>Daily Vlog Soft-Selling</span>
+                  <span class="service-badge">Tersedia</span>
+                </li>
+                <li>
+                  <span>UGC / Konten Aset Brand</span>
+                  <span class="service-badge">Tersedia</span>
+                </li>
+              </ul>
+              <p class="cv-note">
+                Detail rate card dan ketersediaan jadwal dapat diminta langsung
+                melalui email.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KONTAK -->
+    <section id="kontak">
+      <div class="container">
+        <div class="contact-card">
+          <span class="eyebrow">Hubungi Aku</span>
+          <h2>Punya brief seru atau mau ngobrol proyek kreatif?</h2>
+          <p>
+            Kirim detail kolaborasi brand, permintaan rate card, atau tawaran
+            proyek kreatif ke email di bawah ini.
+          </p>
+
+          <div>
+            <span class="email-display" id="email-text">riffansa13@gmail.com</span>
+          </div>
+
+          <div class="cta-row" style="justify-content: center;">
+            <a
+              href="mailto:riffansa13@gmail.com?subject=Kolaborasi%20%2F%20Project%20Inquiry%20-%20%40vanzasr"
+              class="btn-primary"
+            >
+              Kirim Email
+            </a>
+            <button type="button" id="copy-email" class="btn-secondary btn-copy">
+              Salin Email
+            </button>
+          </div>
+
+          <div class="social-row">
+            <a
+              href="https://www.tiktok.com/@vanzasr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-pill"
+            >
+              TikTok &bull; @vanzasr
+            </a>
+            <a
+              href="https://www.instagram.com/vanzasr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-pill"
+            >
+              Instagram &bull; @vanzasr
+            </a>
+            <span class="social-pill" style="cursor: default;">Bandung, Jawa Barat</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Vanzanie Salsa Riffansa (@vanzasr) &bull; Content Creator &amp; Creative Portfolio
+    </div>
+  </footer>
+
+  <!-- INTERAKSI UI (Filter, Salin Email, Simpan PDF) -->
+  <script type="module">
+    // 1. Filter Portofolio
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const workCards = document.querySelectorAll('.work-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        workCards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // 2. Salin Email
+    const copyBtn = document.getElementById('copy-email');
+    copyBtn.addEventListener('click', async () => {
+      const email = document.getElementById('email-text').textContent.trim();
+      try {
+        await navigator.clipboard.writeText(email);
+        const original = copyBtn.textContent;
+        copyBtn.textContent = 'Email Tersalin!';
+        setTimeout(() => (copyBtn.textContent = original), 2000);
+      } catch {
+        window.prompt('Salin email ini secara manual:', email);
+      }
+    });
+
+    // 3. Simpan CV sebagai PDF (Print View)
+    document.getElementById('print-cv').addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+
+  <!-- SCENE 3D THREE.JS (Abstrak Glossy Pastel + Mouse & Scroll Tracking) -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    // Aktifkan baris di bawah jika nanti ingin mengganti dengan file .glb sendiri:
+    // import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+      42,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      100
+    );
+    camera.position.z = 7.2;
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance',
+    });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    container.appendChild(renderer.domElement);
+
+    // Refleksi studio bawaan agar efek glossy & iridescent terlihat nyata
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmremGenerator.dispose();
+
+    // Pencahayaan pastel lembut
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+
+    const keyLight = new THREE.DirectionalLight(0xfff1f2, 1.35);
+    keyLight.position.set(4, 6, 5);
+    scene.add(keyLight);
+
+    const pinkLight = new THREE.PointLight(0xf9a8d4, 7, 18);
+    pinkLight.position.set(-4, 2, 4);
+    scene.add(pinkLight);
+
+    const skyLight = new THREE.PointLight(0x93c5fd, 7, 18);
+    skyLight.position.set(4, -2, 3);
+    scene.add(skyLight);
+
+    const lavenderLight = new THREE.PointLight(0xc4b5fd, 6, 18);
+    lavenderLight.position.set(0, 4, -2);
+    scene.add(lavenderLight);
+
+    // Hierarki grup: scroll -> mouse tilt -> floating anim
+    const scrollGroup = new THREE.Group();
+    const tiltGroup = new THREE.Group();
+    const floatGroup = new THREE.Group();
+    scrollGroup.add(tiltGroup);
+    tiltGroup.add(floatGroup);
+    scene.add(scrollGroup);
+
+    // Material pastel glossy
+    const makeGlossyMaterial = (hex, iridescence = 0.7) =>
+      new THREE.MeshPhysicalMaterial({
+        color: hex,
+        roughness: 0.08,
+        metalness: 0.08,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.05,
+        iridescence,
+        iridescenceIOR: 1.32,
+        iridescenceThicknessRange: [120, 420],
+      });
+
+    // Objek utama abstrak glossy (Torus Knot)
+    const mainMesh = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(0.95, 0.3, 180, 32, 2, 3),
+      makeGlossyMaterial(0xd8b4fe, 0.9)
+    );
+    floatGroup.add(mainMesh);
+
+    // Ornamen mini glossy pastel yang mengorbit
+    const orbPink = new THREE.Mesh(
+      new THREE.SphereGeometry(0.32, 48, 48),
+      makeGlossyMaterial(0xfbcfe8, 0.65)
+    );
+    orbPink.position.set(1.5, 0.85, 0.45);
+    floatGroup.add(orbPink);
+
+    const ringSky = new THREE.Mesh(
+      new THREE.TorusGeometry(0.28, 0.09, 28, 64),
+      makeGlossyMaterial(0xa5f3fc, 0.75)
+    );
+    ringSky.position.set(-1.4, -0.7, 0.55);
+    floatGroup.add(ringSky);
+
+    const orbButter = new THREE.Mesh(
+      new THREE.SphereGeometry(0.21, 36, 36),
+      makeGlossyMaterial(0xfde68a, 0.4)
+    );
+    orbButter.position.set(-1.05, 1.08, -0.25);
+    floatGroup.add(orbButter);
+
+    const pillBlue = new THREE.Mesh(
+      new THREE.CapsuleGeometry(0.14, 0.28, 16, 32),
+      makeGlossyMaterial(0xbfdbfe, 0.55)
+    );
+    pillBlue.position.set(1.3, -0.95, -0.2);
+    pillBlue.rotation.z = 0.7;
+    floatGroup.add(pillBlue);
+
+    /*
+    // --- JIKA NANTI MAU GANTI KE FILE .GLB SENDIRI ---
+    // Hapus blok pembuatan mainMesh s/d pillBlue di atas, lalu aktifkan ini:
+    const loader = new GLTFLoader();
+    loader.load('./model-kamu.glb', (gltf) => {
+      const model = gltf.scene;
+      model.scale.setScalar(1.2);
+      floatGroup.add(model);
+    });
+    */
+
+    // Tracking kursor & scroll
+    const mouse = { x: 0, y: 0 };
+    let targetScroll = 0;
+    let currentScroll = 0;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const updateTargetScroll = () => {
+      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      targetScroll = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+    };
+    updateTargetScroll();
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    });
+
+    window.addEventListener('scroll', updateTargetScroll, { passive: true });
+
+    const clock = new THREE.Clock();
+
+    function layoutAndRender(t) {
+      const isMobile = window.innerWidth < 900;
+
+      // Interpolasi halus untuk scroll
+      currentScroll += (targetScroll - currentScroll) * 0.06;
+
+      if (isMobile) {
+        scrollGroup.position.x = 0;
+        scrollGroup.position.y = 1.45 - currentScroll * 0.6;
+        scrollGroup.scale.setScalar(0.62);
+        // Redupkan canvas saat mulai membaca bagian bawah agar teks tetap jelas
+        container.style.opacity = String(Math.max(0.28, 1 - currentScroll * 2.2));
+      } else {
+        // Bergeser lembut ke kanan di Hero, lalu melayang tipis di sisi layar saat scroll
+        const baseRight = Math.min(2.35, window.innerWidth / 540);
+        const sweepX = baseRight * Math.cos(currentScroll * Math.PI * 1.4);
+        scrollGroup.position.x = sweepX;
+        scrollGroup.position.y = Math.sin(currentScroll * Math.PI * 2) * 0.35;
+        scrollGroup.scale.setScalar(1.0 - currentScroll * 0.2);
+        container.style.opacity = String(Math.max(0.36, 1 - Math.min(currentScroll * 1.6, 0.64)));
+      }
+
+      scrollGroup.rotation.y = currentScroll * Math.PI * 1.8;
+
+      // Kemiringan halus mengikuti kursor
+      const targetTiltY = mouse.x * 0.65;
+      const targetTiltX = -mouse.y * 0.45;
+      tiltGroup.rotation.y += (targetTiltY - tiltGroup.rotation.y) * 0.06;
+      tiltGroup.rotation.x += (targetTiltX - tiltGroup.rotation.x) * 0.06;
+
+      // Animasi mengambang
+      if (!prefersReducedMotion) {
+        mainMesh.rotation.z = t * 0.14;
+        mainMesh.rotation.x = Math.sin(t * 0.5) * 0.15;
+        floatGroup.position.y = Math.sin(t * 1.25) * 0.14;
+
+        orbPink.position.y = 0.85 + Math.sin(t * 1.6 + 1) * 0.18;
+        ringSky.rotation.x = t * 0.55;
+        ringSky.rotation.y = t * 0.35;
+        orbButter.position.y = 1.08 + Math.cos(t * 1.4) * 0.15;
+        pillBlue.rotation.y = t * 0.5;
+        pillBlue.position.y = -0.95 + Math.sin(t * 1.8 + 2) * 0.16;
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      layoutAndRender(clock.getElapsedTime());
+    }
+
+    if (prefersReducedMotion) {
+      layoutAndRender(0);
+    } else {
+      animate();
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      updateTargetScroll();
+      if (prefersReducedMotion) layoutAndRender(0);
+    });
+  </script>
+</body>
+</html>
