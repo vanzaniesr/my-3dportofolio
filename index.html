@@ -22,7 +22,7 @@
       --muted: #5a6c8b;
       --soft-ink: #6a7d9d;
       --ui-bg: rgba(255, 255, 255, 0.9);
-      --ui-border: rgba(255, 255, 255, 0.95);
+      --ui-border: rgba(255, 255, 255, 0.96);
       --ui-shadow: 0 8px 24px rgba(48, 79, 138, 0.08), 0 1px 2px rgba(48, 79, 138, 0.05);
       --icon-shadow: 0 12px 24px rgba(38, 63, 112, 0.16), 0 2px 6px rgba(38, 63, 112, 0.08);
       --accent-blue: #608de6;
@@ -34,11 +34,13 @@
       box-sizing: border-box;
     }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       height: 100%;
       font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink);
+      background: #dbe8fa;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -56,9 +58,9 @@
         radial-gradient(ellipse 65% 55% at 92% 94%, rgba(173, 201, 242, 0.88) 0%, transparent 65%),
         linear-gradient(180deg, #d7e6f9 0%, #dbe8fa 42%, #c3d7f5 100%);
       overflow: hidden;
+      pointer-events: none;
     }
 
-    /* Awan tipis bergerak pelan */
     .cloud {
       position: absolute;
       border-radius: 50%;
@@ -66,6 +68,7 @@
       filter: blur(48px);
       pointer-events: none;
     }
+
     .cloud-1 {
       width: 520px;
       height: 220px;
@@ -73,6 +76,7 @@
       left: 22%;
       animation: drift 26s ease-in-out infinite alternate;
     }
+
     .cloud-2 {
       width: 480px;
       height: 210px;
@@ -81,6 +85,7 @@
       background: rgba(255, 255, 255, 0.42);
       animation: drift 32s ease-in-out infinite alternate-reverse;
     }
+
     .cloud-3 {
       width: 580px;
       height: 240px;
@@ -129,7 +134,6 @@
       gap: 8px;
     }
 
-    /* Bar kiri: logo + menu bernomor */
     .nav-main {
       background: var(--ui-bg);
       backdrop-filter: blur(18px);
@@ -137,13 +141,12 @@
       border: 1px solid var(--ui-border);
       box-shadow: var(--ui-shadow);
       border-radius: 10px;
-      padding: 5px 14px 5px 6px;
+      padding: 5px 12px 5px 6px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    /* Logo berbingkai seleksi ala Figma seperti dy.c */
     .brand-mark {
       position: relative;
       background: #ffffff;
@@ -165,23 +168,23 @@
       border-color: var(--accent-blue);
     }
 
-    /* Titik sudut kecil di bingkai logo */
     .brand-mark::before,
     .brand-mark::after {
       content: '';
       position: absolute;
       width: 4px;
       height: 4px;
-      background: #fff;
+      background: #ffffff;
       border: 1px solid #6b96e0;
     }
+
     .brand-mark::before { top: -2.5px; left: -2.5px; }
     .brand-mark::after { bottom: -2.5px; right: -2.5px; }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 6px;
       list-style: none;
       padding-left: 4px;
     }
@@ -197,22 +200,24 @@
       display: inline-flex;
       align-items: baseline;
       gap: 4px;
-      padding: 5px 4px;
-      border-radius: 6px;
-      transition: color 0.18s, background 0.18s;
+      padding: 6px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.18s, background 0.18s, box-shadow 0.18s;
     }
 
     .nav-btn:hover {
       color: #111622;
-      background: rgba(139, 173, 232, 0.14);
+      background: rgba(139, 173, 232, 0.16);
     }
-.nav-btn { text-decoration: none; }
-.nav-btn.active {
-  background: #eef3fb;
-  color: #111622;
-  box-shadow: inset 0 0 0 1px rgba(154, 180, 224, 0.35);
-}
-.btn-contact { text-decoration: none; }
+
+    .nav-btn.active {
+      background: #eef3fb;
+      color: #111622;
+      box-shadow: inset 0 0 0 1px rgba(154, 180, 224, 0.35);
+    }
+
     .nav-btn sup {
       font-size: 0.58rem;
       font-weight: 600;
@@ -220,7 +225,6 @@
       transform: translateY(-2px);
     }
 
-    /* Bar kanan: jam, status hijau, Contact Me */
     .pill-box {
       background: var(--ui-bg);
       backdrop-filter: blur(18px);
@@ -262,6 +266,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      text-decoration: none;
       cursor: pointer;
       white-space: nowrap;
       transition: transform 0.18s, background 0.18s;
@@ -292,7 +297,6 @@
       gap: 6px;
     }
 
-    /* Speech bubble "welcome!" */
     .speech-bubble {
       position: relative;
       background: rgba(255, 255, 255, 0.94);
@@ -324,7 +328,6 @@
       50% { transform: translateY(-3px); }
     }
 
-    /* Wadah 3D avatar di tengah */
     #avatar-box {
       width: 250px;
       height: 225px;
@@ -340,7 +343,6 @@
       display: block;
     }
 
-    /* Jika pakai gambar .png sendiri, class ini siap dipakai */
     .avatar-img-custom {
       max-width: 195px;
       max-height: 210px;
@@ -349,14 +351,13 @@
       user-select: none;
     }
 
-    /* Typewriter intro di bawah avatar */
     .intro-caption {
       font-size: 0.8rem;
       line-height: 1.55;
       font-weight: 500;
       color: var(--soft-ink);
       min-height: 2.5em;
-      max-width: 310px;
+      max-width: 315px;
       margin-top: 2px;
       white-space: pre-line;
       text-shadow: 0 1px 12px rgba(255, 255, 255, 0.65);
@@ -388,7 +389,7 @@
     .desktop-icon {
       position: absolute;
       pointer-events: auto;
-      width: 82px;
+      width: 84px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -445,35 +446,39 @@
       white-space: nowrap;
     }
 
-    /* Gaya tiap tile ikon (mengikuti palet warna kontras referensi) */
     .tile-dark {
       background: linear-gradient(145deg, #272b36, #111319);
       color: #ffffff;
     }
+
     .tile-pink {
       background: linear-gradient(145deg, #f43f8e, #c026d3);
       color: #ffffff;
     }
+
     .tile-blue {
       background: linear-gradient(145deg, #2563eb, #1d4ed8);
       color: #ffffff;
     }
+
     .tile-orange {
       background: linear-gradient(145deg, #fb923c, #ea580c);
       color: #ffffff;
     }
+
     .tile-white {
       background: #ffffff;
       color: #181a1f;
       border: 1px solid rgba(255, 255, 255, 0.9);
     }
+
     .tile-sage {
       background: linear-gradient(145deg, #f8fcf8, #e6f4e9);
       color: #2d6a4f;
       border: 1px solid rgba(255, 255, 255, 0.95);
     }
 
-    /* Posisi tersebar persis seperti screenshot dayeon.design */
+    /* Posisi 6 ikon tersebar kiri-kanan */
     #icon-vlog     { left: 13.5%; top: 31%; }
     #icon-beauty   { left: 14.5%; top: 55.5%; }
     #icon-tech     { left: 28%;   top: 73.5%; }
@@ -511,22 +516,16 @@
       justify-content: flex-end;
     }
 
-    .footer-links a,
-    .footer-links button {
-      background: none;
-      border: none;
-      font-family: inherit;
+    .footer-links a {
       font-size: 0.74rem;
       font-weight: 600;
       color: #35445f;
       text-decoration: none;
-      cursor: pointer;
       transition: color 0.18s;
       padding: 2px 0;
     }
 
-    .footer-links a:hover,
-    .footer-links button:hover {
+    .footer-links a:hover {
       color: #0e1726;
       text-decoration: underline;
       text-underline-offset: 3px;
@@ -544,7 +543,7 @@
       position: absolute;
       width: min(720px, 92vw);
       max-height: 78vh;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
       border: 1px solid rgba(255, 255, 255, 0.98);
@@ -568,7 +567,7 @@
 
     .window-header {
       padding: 12px 16px;
-      background: rgba(241, 246, 254, 0.85);
+      background: rgba(241, 246, 254, 0.88);
       border-bottom: 1px solid rgba(120, 148, 200, 0.16);
       display: flex;
       align-items: center;
@@ -596,6 +595,7 @@
       cursor: pointer;
       padding: 0;
     }
+
     .dot-red { background: #ff5f57; }
     .dot-yellow { background: #febc2e; }
     .dot-green { background: #28c840; }
@@ -617,6 +617,7 @@
       padding: 2px 6px;
       border-radius: 6px;
     }
+
     .window-close-text:hover {
       background: rgba(15, 23, 42, 0.06);
       color: #111827;
@@ -645,7 +646,6 @@
       margin-bottom: 20px;
     }
 
-    /* Filter tabs di Works */
     .filter-tabs {
       display: flex;
       gap: 8px;
@@ -668,11 +668,10 @@
 
     .tab-btn.active {
       background: #181a1f;
-      color: #fff;
+      color: #ffffff;
       border-color: #181a1f;
     }
 
-    /* Kartu konten */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -700,6 +699,7 @@
       padding: 3px 9px;
       border-radius: 999px;
     }
+
     .tag-personal { background: #fce7f3; color: #be185d; }
     .tag-brand { background: #dbeafe; color: #1d4ed8; }
     .tag-tech { background: #e0f2fe; color: #0369a1; }
@@ -736,7 +736,6 @@
       text-decoration: underline;
     }
 
-    /* Stats Media Kit */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -766,7 +765,6 @@
       font-weight: 600;
     }
 
-    /* Tag chips */
     .chip-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -784,7 +782,6 @@
       border: 1px solid #d7e5fb;
     }
 
-    /* Timeline CV */
     .cv-section-title {
       font-size: 0.78rem;
       font-weight: 800;
@@ -826,7 +823,6 @@
       color: #4b5c77;
     }
 
-    /* Tombol di dalam modal */
     .modal-actions {
       display: flex;
       flex-wrap: wrap;
@@ -851,49 +847,43 @@
 
     .btn-dark {
       background: #181a1f;
-      color: #fff;
+      color: #ffffff;
       border: 1px solid #181a1f;
     }
-    .btn-dark:hover { background: #2c313c; transform: translateY(-1px); }
+
+    .btn-dark:hover {
+      background: #2c313c;
+      transform: translateY(-1px);
+    }
 
     .btn-light {
       background: #eef4fd;
       color: #213454;
       border: 1px solid #d2e0f6;
     }
-    .btn-light:hover { background: #e2ecfb; }
 
-    .contact-box {
-      background: linear-gradient(135deg, #f3f8ff, #edf2fd);
-      border: 1px solid #d7e4f8;
-      border-radius: 14px;
-      padding: 18px;
-      text-align: center;
-      margin-bottom: 16px;
+    .btn-light:hover {
+      background: #e2ecfb;
     }
 
-    .contact-email {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--ink);
-      margin: 6px 0 12px;
-      word-break: break-all;
-    }
-
-    /* ============ RESPONSIVE MOBILE ============ */
-    @media (max-width: 900px) {
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 960px) {
+      .pill-clock { display: none; }
       #icon-vlog     { left: 6%;  top: 26%; }
       #icon-beauty   { left: 6%;  top: 49%; }
       #icon-tech     { left: 14%; top: 70%; }
       #icon-brand    { right: 6%; top: 26%; left: auto; }
       #icon-mediakit { right: 6%; top: 49%; left: auto; }
       #icon-resume   { right: 14%; top: 70%; left: auto; }
-      .pill-clock { display: none; }
+    }
+
+    @media (max-width: 800px) {
+      .pill-status { display: none; }
     }
 
     @media (max-width: 680px) {
-      html, body {
+      html,
+      body {
         overflow-y: auto;
       }
 
@@ -903,22 +893,36 @@
       }
 
       .topbar {
-        padding: 14px 14px 0;
+        padding: 12px 12px 0;
       }
 
-      .nav-links,
-      .pill-status {
-        display: none;
+      .nav-cluster:first-child {
+        width: 100%;
       }
 
       .nav-main {
-        padding: 5px;
+        width: 100%;
+        justify-content: space-between;
+        padding: 5px 8px 5px 6px;
+      }
+
+      .nav-links {
+        gap: 2px;
+      }
+
+      .nav-btn {
+        padding: 5px 7px;
+        font-size: 0.74rem;
+      }
+
+      .btn-contact {
+        display: none;
       }
 
       .stage {
         position: relative;
         inset: auto;
-        padding: 26px 16px 16px;
+        padding: 28px 16px 14px;
       }
 
       #avatar-box {
@@ -933,7 +937,7 @@
         grid-template-columns: repeat(3, 1fr);
         justify-items: center;
         gap: 14px 8px;
-        padding: 12px 20px 24px;
+        padding: 10px 20px 24px;
       }
 
       .desktop-icon {
@@ -977,7 +981,8 @@
         display: none !important;
       }
 
-      html, body {
+      html,
+      body {
         overflow: visible !important;
         height: auto !important;
         background: #ffffff !important;
@@ -1053,47 +1058,48 @@
   <!-- Antarmuka Desktop Utama -->
   <div id="desktop-shell">
     <!-- TOP BAR -->
-   <header class="topbar">
-  <div class="nav-cluster">
-    <nav class="nav-main" aria-label="Navigasi utama">
-      <a href="index.html" class="brand-mark" id="btn-home-logo" title="Kembali ke Desktop">
-        vz.sr
-      </a>
-      <ul class="nav-links">
-        <li><button type="button" class="nav-btn active" data-action="home"><sup>1</sup>Home</button></li>
-        <li><a href="about" class="nav-btn"><sup>2</sup>About</a></li>
-        <li><a href="works" class="nav-btn"><sup>3</sup>Works</a></li>
-        <li><a href="contacts" class="nav-btn"><sup>4</sup>Contacts</a></li>
-      </ul>
-    </nav>
-  </div>
+    <header class="topbar">
+      <div class="nav-cluster">
+        <nav class="nav-main" aria-label="Navigasi utama">
+          <a href="index.html" class="brand-mark" id="btn-home-logo" title="Kembali ke Desktop">
+            vz.sr
+          </a>
+          <ul class="nav-links">
+            <li><button type="button" class="nav-btn active" data-action="home"><sup>1</sup>Home</button></li>
+            <li><a href="about.html" class="nav-btn"><sup>2</sup>About</a></li>
+            <li><a href="works.html" class="nav-btn"><sup>3</sup>Works</a></li>
+            <li><a href="contacts.html" class="nav-btn"><sup>4</sup>Contacts</a></li>
+          </ul>
+        </nav>
+      </div>
 
-  <div class="nav-cluster">
-    <div class="pill-box pill-clock" id="live-clock" aria-label="Waktu saat ini di Bandung">
-      Thu 17 Dec, 17:43
-    </div>
-    <div class="pill-box pill-status">
-      <span class="status-dot"></span>
-      Open to collab &amp; roles
-    </div>
-    <a href="contacts.html" class="btn-contact">
-      Contact Me
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-        <polyline points="15 3 21 3 21 9"/>
-        <line x1="10" y1="14" x2="21" y2="3"/>
-      </svg>
-    </a>
-  </div>
-</header>
-    <!-- TENGAH: BUBBLE + AVATAR 3D + TYPEWRITER -->
+      <div class="nav-cluster">
+        <div class="pill-box pill-clock" id="live-clock" aria-label="Waktu saat ini di Bandung">
+          Thu 17 Dec, 18:17
+        </div>
+        <div class="pill-box pill-status">
+          <span class="status-dot"></span>
+          Open to collab &amp; roles
+        </div>
+        <a href="contacts.html" class="btn-contact">
+          Contact Me
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- TENGAH: SPEECH BUBBLE + AVATAR 3D + TYPEWRITER -->
     <main class="stage">
       <div class="avatar-stack">
         <div class="speech-bubble">welcome!</div>
         <div id="avatar-box" aria-label="Avatar 3D interaktif mengikuti kursor">
           <!--
             CARA GANTI KE GAMBAR 3D .PNG SENDIRI:
-            Hapus tag <script> Three.js di bawah, lalu uncomment baris ini:
+            Hapus tag <script type="module"> Three.js paling bawah, lalu uncomment baris ini:
             <img src="./avatar.png" alt="Avatar Vanzanie" class="avatar-img-custom" />
           -->
         </div>
@@ -1101,12 +1107,11 @@
       </div>
     </main>
 
-    <!-- 6 IKON DESKTOP TERSEBAR (BISA DI-DRAG & DIKLIK) -->
+    <!-- 6 IKON DESKTOP TERSEBAR (DRAG & KLIK) -->
     <div class="icons-layer" aria-label="Pintasan portofolio dan CV">
-      <!-- Kiri atas -->
       <button type="button" class="desktop-icon" id="icon-vlog" data-open="win-works" data-filter="personal">
         <div class="icon-tile tile-dark">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="23 7 16 12 23 17 23 7"/>
             <rect x="1" y="5" width="15" height="14" rx="2"/>
           </svg>
@@ -1114,20 +1119,18 @@
         <span class="icon-label">Daily Vlog</span>
       </button>
 
-      <!-- Kiri tengah -->
       <button type="button" class="desktop-icon" id="icon-beauty" data-open="win-works" data-filter="beauty">
         <div class="icon-tile tile-pink">
-          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
           </svg>
         </div>
         <span class="icon-label">Beauty</span>
       </button>
 
-      <!-- Kiri bawah -->
       <button type="button" class="desktop-icon" id="icon-tech" data-open="win-works" data-filter="tech">
         <div class="icon-tile tile-blue">
-          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="18" height="12" rx="2"/>
             <line x1="8" y1="20" x2="16" y2="20"/>
             <line x1="12" y1="16" x2="12" y2="20"/>
@@ -1136,10 +1139,9 @@
         <span class="icon-label">Tech &amp; Edu</span>
       </button>
 
-      <!-- Kanan atas -->
       <button type="button" class="desktop-icon" id="icon-brand" data-open="win-works" data-filter="brand">
         <div class="icon-tile tile-orange">
-          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
             <line x1="3" y1="6" x2="21" y2="6"/>
             <path d="M16 10a4 4 0 0 1-8 0"/>
@@ -1148,7 +1150,6 @@
         <span class="icon-label">Brand Collab</span>
       </button>
 
-      <!-- Kanan tengah -->
       <button type="button" class="desktop-icon" id="icon-mediakit" data-open="win-mediakit">
         <div class="icon-tile tile-white">
           <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.05em;">vz<span style="color:#3b82f6;">.</span></span>
@@ -1156,10 +1157,9 @@
         <span class="icon-label">Media Kit</span>
       </button>
 
-      <!-- Kanan bawah -->
       <button type="button" class="desktop-icon" id="icon-resume" data-open="win-resume">
         <div class="icon-tile tile-sage">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
             <polyline points="14 2 14 8 20 8"/>
             <line x1="8" y1="13" x2="16" y2="13"/>
@@ -1176,59 +1176,16 @@
       <div class="footer-links">
         <a href="https://www.tiktok.com/@vanzasr" target="_blank" rel="noopener noreferrer">TikTok</a>
         <a href="https://www.instagram.com/vanzasr" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <button type="button" data-open="win-contact">Email</button>
-        <button type="button" data-open="win-mediakit">Media Kit</button>
-        <button type="button" data-open="win-resume">Resume</button>
+        <a href="contacts.html">Email</a>
+        <a href="works.html#media-kit">Media Kit</a>
+        <a href="about.html#resume">Resume</a>
       </div>
     </footer>
   </div>
 
-  <!-- ============ JENDELA POP-UP (MODALS) ============ -->
+  <!-- ============ JENDELA POP-UP (SAAT IKON DESKTOP DIKLIK) ============ -->
   <div id="windows-layer">
-    <!-- 1. ABOUT -->
-    <section class="window-modal" id="win-about" role="dialog" aria-label="About Vanzanie">
-      <div class="window-header">
-        <div class="window-dots">
-          <button type="button" class="dot-btn dot-red" data-close aria-label="Tutup"></button>
-          <span class="dot-btn dot-yellow"></span>
-          <span class="dot-btn dot-green"></span>
-        </div>
-        <span class="window-title">About — @vanzasr</span>
-        <button type="button" class="window-close-text" data-close>Tutup</button>
-      </div>
-      <div class="window-body">
-        <h2>Halo, aku Vanzanie Salsa Riffansa!</h2>
-        <p class="window-subtitle">Content Creator &bull; Bandung, Indonesia &bull; @vanzasr</p>
-        <p style="margin-bottom: 12px;">
-          Aku adalah seorang <strong>content creator</strong> yang senang membuat
-          konten pribadi bergaya hangat dan relatable—mulai dari daily vlog,
-          storytelling, beauty &amp; fashion, sampai tech, review, dan edukasi
-          ringan di TikTok &amp; Instagram Reels.
-        </p>
-        <p>
-          Selain membuat konten organik, aku juga berkolaborasi dengan beberapa
-          brand untuk menghadirkan video promosi yang terasa natural dan menyatu
-          dengan keseharian audiens. Website ini juga berfungsi sebagai
-          <strong>CV kreatif &amp; media kit</strong> pribadiku.
-        </p>
-
-        <div class="cv-section-title">Pilar Konten Utama</div>
-        <div class="chip-wrap">
-          <span class="chip">TikTok &amp; IG Reels</span>
-          <span class="chip">Lifestyle &amp; Daily Vlog</span>
-          <span class="chip">Storytelling</span>
-          <span class="chip">Beauty &amp; Fashion</span>
-          <span class="chip">Tech, Review &amp; Edukasi</span>
-        </div>
-
-        <div class="modal-actions">
-          <button type="button" class="btn-dark" data-open="win-works">Lihat Portofolio</button>
-          <button type="button" class="btn-light" data-open="win-resume">Buka CV Lengkap</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. WORKS (PORTOFOLIO KARYA) -->
+    <!-- 1. WORKS POP-UP -->
     <section class="window-modal" id="win-works" role="dialog" aria-label="Works Portofolio">
       <div class="window-header">
         <div class="window-dots">
@@ -1242,8 +1199,8 @@
       <div class="window-body">
         <h2>Portofolio Karya</h2>
         <p class="window-subtitle">
-          Ganti teks bertanda <code>[...]</code> dengan judul video, hasil views,
-          nama brand, serta tautan asli TikTok / Instagram Reels kamu.
+          Pratinjau cepat dari layar desktop. Ganti teks bertanda <code>[...]</code>
+          dengan judul video, hasil views, dan tautan aslimu.
         </p>
 
         <div class="filter-tabs">
@@ -1291,7 +1248,7 @@
             <p>Integrasi soft-selling produk dalam storytelling harian sesuai brief dan identitas brand.</p>
             <div class="item-meta">
               <span>[Isi Campaign / Hasil]</span>
-              <a class="item-link" href="mailto:riffansa13@gmail.com">Minta Detail &rarr;</a>
+              <a class="item-link" href="contacts.html?topik=brand">Minta Detail &rarr;</a>
             </div>
           </article>
 
@@ -1301,7 +1258,7 @@
             <p>Video review jujur atau kampanye edukasi produk untuk TikTok / Instagram Reels.</p>
             <div class="item-meta">
               <span>[Isi Campaign / Hasil]</span>
-              <a class="item-link" href="mailto:riffansa13@gmail.com">Minta Detail &rarr;</a>
+              <a class="item-link" href="contacts.html?topik=brand">Minta Detail &rarr;</a>
             </div>
           </article>
 
@@ -1311,14 +1268,19 @@
             <p>Produksi konten vertikal UGC / partnership dengan hook menarik di 3 detik pertama.</p>
             <div class="item-meta">
               <span>[Isi Campaign / Hasil]</span>
-              <a class="item-link" href="mailto:riffansa13@gmail.com">Minta Detail &rarr;</a>
+              <a class="item-link" href="contacts.html?topik=brand">Minta Detail &rarr;</a>
             </div>
           </article>
+        </div>
+
+        <div class="modal-actions">
+          <a href="works.html" class="btn-dark" id="works-page-link">Buka Halaman Works Lengkap &rarr;</a>
+          <a href="contacts.html?topik=brand" class="btn-light">Ajak Collab</a>
         </div>
       </div>
     </section>
 
-    <!-- 3. MEDIA KIT -->
+    <!-- 2. MEDIA KIT POP-UP -->
     <section class="window-modal" id="win-mediakit" role="dialog" aria-label="Media Kit">
       <div class="window-header">
         <div class="window-dots">
@@ -1367,13 +1329,13 @@
         </div>
 
         <div class="modal-actions">
-          <a class="btn-dark" href="mailto:riffansa13@gmail.com?subject=Permintaan%20Rate%20Card%20-%20%40vanzasr">Minta Rate Card via Email</a>
-          <button type="button" class="btn-light" data-open="win-works" data-filter="brand">Lihat Brand Collab</button>
+          <a class="btn-dark" href="contacts.html?topik=brand">Minta Rate Card</a>
+          <a class="btn-light" href="works.html#media-kit">Buka Media Kit Lengkap &rarr;</a>
         </div>
       </div>
     </section>
 
-    <!-- 4. RESUME / CV -->
+    <!-- 3. RESUME / CV POP-UP -->
     <section class="window-modal" id="win-resume" role="dialog" aria-label="Resume dan CV">
       <div class="window-header">
         <div class="window-dots">
@@ -1423,45 +1385,12 @@
           <span class="chip">Scriptwriting</span>
           <span class="chip">Video Shooting</span>
           <span class="chip">Short-Form Editing</span>
-          <span class="chip">[Tools: CapCut / Canva / dll.]</span>
+          <span class="chip">CapCut / Canva / Lightroom</span>
         </div>
 
         <div class="modal-actions">
           <button type="button" class="btn-dark" id="btn-print-cv">Simpan CV (PDF)</button>
-          <button type="button" class="btn-light" data-open="win-contact">Hubungi untuk Kerja Sama</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. CONTACTS -->
-    <section class="window-modal" id="win-contact" role="dialog" aria-label="Contacts">
-      <div class="window-header">
-        <div class="window-dots">
-          <button type="button" class="dot-btn dot-red" data-close aria-label="Tutup"></button>
-          <span class="dot-btn dot-yellow"></span>
-          <span class="dot-btn dot-green"></span>
-        </div>
-        <span class="window-title">Contacts — Say Hi!</span>
-        <button type="button" class="window-close-text" data-close>Tutup</button>
-      </div>
-      <div class="window-body">
-        <h2>Yuk ngobrol atau collab!</h2>
-        <p class="window-subtitle">Terbuka untuk kolaborasi brand, permintaan rate card, maupun peluang kerja kreatif.</p>
-
-        <div class="contact-box">
-          <div style="font-size: 0.78rem; color: #5b6e8d; font-weight: 600;">Email Bisnis &amp; Portofolio</div>
-          <div class="contact-email" id="email-value">riffansa13@gmail.com</div>
-          <div class="modal-actions" style="justify-content: center; margin-top: 8px;">
-            <a class="btn-dark" href="mailto:riffansa13@gmail.com?subject=Kolaborasi%20%2F%20Inquiry%20-%20%40vanzasr">Kirim Email</a>
-            <button type="button" class="btn-light" id="btn-copy-email">Salin Email</button>
-          </div>
-        </div>
-
-        <div class="cv-section-title">Kanal Sosial &amp; Lokasi</div>
-        <div class="modal-actions" style="margin-top: 6px;">
-          <a class="btn-light" href="https://www.tiktok.com/@vanzasr" target="_blank" rel="noopener noreferrer">TikTok &bull; @vanzasr</a>
-          <a class="btn-light" href="https://www.instagram.com/vanzasr" target="_blank" rel="noopener noreferrer">Instagram &bull; @vanzasr</a>
-          <span class="btn-light" style="cursor: default;">Bandung, Indonesia</span>
+          <a href="about.html" class="btn-light">Buka Halaman About &rarr;</a>
         </div>
       </div>
     </section>
@@ -1507,230 +1436,244 @@
     </div>
 
     <h2>Keahlian &amp; Tools</h2>
-    <p>Content Ideation, Storytelling, Scriptwriting, Video Shooting, Short-Form Editing, Product Review. Tools: [CapCut, Canva, dll.]</p>
+    <p>Content Ideation, Storytelling, Scriptwriting, Video Shooting, Short-Form Editing, Product Review. Tools: [CapCut, Canva, Lightroom, dll.]</p>
   </article>
 
-  <!-- ============ INTERAKSI DESKTOP, JAM, TYPEWRITER & DRAG ============ -->
-  <script type="module">
-    // 1. Live Clock Bandung (WIB)
-    const clockEl = document.getElementById('live-clock');
-    function updateClock() {
-      const now = new Date();
-      const dayPart = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Jakarta',
-        weekday: 'short',
-        day: '2-digit',
-        month: 'short',
-      }).format(now).replace(',', '');
-      const timePart = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Jakarta',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      }).format(now);
-      clockEl.textContent = `${dayPart}, ${timePart}`;
-    }
-    updateClock();
-    setInterval(updateClock, 10000);
+  <!-- ============ SCRIPT UI BIASA (JALAN DI VERCEL MAUPUN FILE:// LOKAL) ============ -->
+  <script>
+    (function () {
+      // 1. Live Clock Bandung (WIB)
+      var clockEl = document.getElementById('live-clock');
+      function updateClock() {
+        var now = new Date();
+        var dayPart = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          weekday: 'short',
+          day: '2-digit',
+          month: 'short',
+        }).format(now).replace(',', '');
+        var timePart = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          hourCycle: 'h23',
+        }).format(now);
+        clockEl.textContent = dayPart + ', ' + timePart;
+      }
+      updateClock();
+      setInterval(updateClock, 10000);
 
-    // 2. Typewriter intro di bawah avatar
-    const introEl = document.getElementById('typewriter');
-    const introText = 'Hello, my name is Vanzanie. I am a\nContent Creator based in Bandung, ID';
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // 2. Typewriter intro di bawah avatar
+      var introEl = document.getElementById('typewriter');
+      var introText = 'Hello, my name is Vanzanie. I am a\nContent Creator based in Bandung, ID';
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (reduceMotion) {
-      introEl.innerHTML = introText.replace('\n', '<br>') + '<span class="caret"></span>';
-    } else {
-      let i = 0;
-      const typeStep = () => {
-        const current = introText.slice(0, i).replace('\n', '<br>');
-        introEl.innerHTML = current + '<span class="caret"></span>';
-        if (i < introText.length) {
-          i++;
-          setTimeout(typeStep, 32);
+      if (reduceMotion) {
+        introEl.innerHTML = introText.replace('\n', '<br>') + '<span class="caret"></span>';
+      } else {
+        var idx = 0;
+        var typeStep = function () {
+          introEl.innerHTML = introText.slice(0, idx).replace('\n', '<br>') + '<span class="caret"></span>';
+          if (idx < introText.length) {
+            idx++;
+            setTimeout(typeStep, 32);
+          }
+        };
+        setTimeout(typeStep, 350);
+      }
+
+      // 3. Manajemen Jendela Pop-Up (macOS-style)
+      var topZ = 60;
+      var allWindows = document.querySelectorAll('.window-modal');
+      var worksPageLink = document.getElementById('works-page-link');
+
+      function centerWindow(win, offset) {
+        var rect = win.getBoundingClientRect();
+        var w = rect.width || Math.min(720, window.innerWidth * 0.92);
+        var h = rect.height || Math.min(540, window.innerHeight * 0.75);
+        var left = Math.max(16, (window.innerWidth - w) / 2 + offset);
+        var top = Math.max(76, (window.innerHeight - h) / 2 + offset);
+        win.style.left = left + 'px';
+        win.style.top = top + 'px';
+      }
+
+      function applyWorksFilter(category) {
+        var target = category || 'all';
+        document.querySelectorAll('[data-filter-btn]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.filterBtn === target);
+        });
+        document.querySelectorAll('#win-works .item-card').forEach(function (card) {
+          var show = target === 'all' || card.dataset.cat === target;
+          card.classList.toggle('hidden', !show);
+        });
+        if (worksPageLink) {
+          worksPageLink.href = target === 'all' ? 'works.html' : 'works.html?cat=' + encodeURIComponent(target);
         }
-      };
-      setTimeout(typeStep, 350);
-    }
-
-    // 3. Manajemen Jendela Pop-Up (macOS-style)
-    let topZ = 60;
-    const allWindows = document.querySelectorAll('.window-modal');
-
-    function centerWindow(win, offset = 0) {
-      const rect = win.getBoundingClientRect();
-      const w = rect.width || Math.min(720, window.innerWidth * 0.92);
-      const h = rect.height || Math.min(540, window.innerHeight * 0.75);
-      const left = Math.max(16, (window.innerWidth - w) / 2 + offset);
-      const top = Math.max(76, (window.innerHeight - h) / 2 + offset);
-      win.style.left = `${left}px`;
-      win.style.top = `${top}px`;
-    }
-
-    function applyWorksFilter(category) {
-      const tabBtns = document.querySelectorAll('[data-filter-btn]');
-      const cards = document.querySelectorAll('#win-works .item-card');
-      tabBtns.forEach((b) => b.classList.toggle('active', b.dataset.filterBtn === category));
-      cards.forEach((c) => {
-        const show = category === 'all' || c.dataset.cat === category;
-        c.classList.toggle('hidden', !show);
-      });
-    }
-
-    function openWindow(id, filterCat) {
-      const win = document.getElementById(id);
-      if (!win) return;
-      const alreadyOpen = win.classList.contains('open');
-      win.classList.add('open');
-      win.style.zIndex = String(++topZ);
-
-      if (window.innerWidth > 680 && !alreadyOpen) {
-        const openCount = document.querySelectorAll('.window-modal.open').length - 1;
-        centerWindow(win, (openCount % 4) * 18 - 18);
       }
-      if (id === 'win-works') {
-        applyWorksFilter(filterCat || 'all');
-      }
-    }
 
-    function closeAllWindows() {
-      allWindows.forEach((w) => w.classList.remove('open'));
-    }
-
-    // Bawa jendela ke paling depan saat diklik
-    allWindows.forEach((win) => {
-      win.addEventListener('mousedown', () => {
+      function openWindow(id, filterCat) {
+        var win = document.getElementById(id);
+        if (!win) return;
+        var alreadyOpen = win.classList.contains('open');
+        win.classList.add('open');
         win.style.zIndex = String(++topZ);
-      });
-      win.querySelectorAll('[data-close]').forEach((btn) => {
-        btn.addEventListener('click', () => win.classList.remove('open'));
-      });
-    });
 
-    // Tombol navigasi & footer & modal
-    document.querySelectorAll('[data-open]').forEach((el) => {
-      el.addEventListener('click', () => {
-        // Jika elemen adalah desktop icon yang baru selesai di-drag, abaikan kliknya
-        if (el.dataset.dragged === 'true') {
-          el.dataset.dragged = 'false';
-          return;
+        if (window.innerWidth > 680 && !alreadyOpen) {
+          var openCount = document.querySelectorAll('.window-modal.open').length - 1;
+          centerWindow(win, (openCount % 4) * 18 - 18);
         }
-        openWindow(el.dataset.open, el.dataset.filter);
-      });
-    });
-
-    document.querySelector('[data-action="home"]').addEventListener('click', closeAllWindows);
-    document.getElementById('btn-home-logo').addEventListener('click', closeAllWindows);
-
-    // Filter tabs di dalam jendela Works
-    document.querySelectorAll('[data-filter-btn]').forEach((btn) => {
-      btn.addEventListener('click', () => applyWorksFilter(btn.dataset.filterBtn));
-    });
-
-    // Tutup jendela teratas dengan tombol Escape
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        const openWins = [...document.querySelectorAll('.window-modal.open')];
-        if (!openWins.length) return;
-        openWins.sort((a, b) => Number(b.style.zIndex) - Number(a.style.zIndex));
-        openWins[0].classList.remove('open');
+        if (id === 'win-works') {
+          applyWorksFilter(filterCat || 'all');
+        }
       }
-    });
 
-    // 4. Drag & Drop untuk Ikon Desktop (Desktop saja)
-    document.querySelectorAll('.desktop-icon').forEach((icon) => {
-      let dragging = false;
-      let moved = false;
-      let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+      function closeAllWindows() {
+        allWindows.forEach(function (w) {
+          w.classList.remove('open');
+        });
+      }
 
-      icon.addEventListener('pointerdown', (e) => {
-        if (window.innerWidth <= 680) return;
-        dragging = true;
-        moved = false;
-        const rect = icon.getBoundingClientRect();
-        startX = e.clientX;
-        startY = e.clientY;
-        origLeft = rect.left;
-        origTop = rect.top;
-        icon.setPointerCapture(e.pointerId);
+      allWindows.forEach(function (win) {
+        win.addEventListener('mousedown', function () {
+          win.style.zIndex = String(++topZ);
+        });
+        win.querySelectorAll('[data-close]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            win.classList.remove('open');
+          });
+        });
       });
 
-      icon.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-        if (Math.hypot(dx, dy) > 6) moved = true;
-        if (moved) {
-          icon.style.right = 'auto';
-          icon.style.bottom = 'auto';
-          icon.style.left = `${Math.max(8, Math.min(window.innerWidth - 90, origLeft + dx))}px`;
-          icon.style.top = `${Math.max(66, Math.min(window.innerHeight - 110, origTop + dy))}px`;
+      document.querySelectorAll('[data-open]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          if (el.dataset.dragged === 'true') {
+            el.dataset.dragged = 'false';
+            return;
+          }
+          openWindow(el.dataset.open, el.dataset.filter);
+        });
+      });
+
+      document.querySelector('[data-action="home"]').addEventListener('click', closeAllWindows);
+      document.getElementById('btn-home-logo').addEventListener('click', function (e) {
+        if (document.querySelectorAll('.window-modal.open').length > 0) {
+          e.preventDefault();
+          closeAllWindows();
         }
       });
 
-      const endDrag = () => {
-        if (!dragging) return;
-        dragging = false;
-        if (moved) icon.dataset.dragged = 'true';
-      };
-      icon.addEventListener('pointerup', endDrag);
-      icon.addEventListener('pointercancel', endDrag);
-    });
-
-    // 5. Drag & Drop untuk Header Jendela Pop-Up
-    document.querySelectorAll('.window-header').forEach((header) => {
-      const win = header.parentElement;
-      let dragging = false;
-      let startX = 0, startY = 0, origLeft = 0, origTop = 0;
-
-      header.addEventListener('pointerdown', (e) => {
-        if (window.innerWidth <= 680 || e.target.closest('button')) return;
-        dragging = true;
-        win.style.zIndex = String(++topZ);
-        const rect = win.getBoundingClientRect();
-        startX = e.clientX;
-        startY = e.clientY;
-        origLeft = rect.left;
-        origTop = rect.top;
-        header.setPointerCapture(e.pointerId);
+      document.querySelectorAll('[data-filter-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyWorksFilter(btn.dataset.filterBtn);
+        });
       });
 
-      header.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
-        const nx = Math.max(8, Math.min(window.innerWidth - 120, origLeft + (e.clientX - startX)));
-        const ny = Math.max(60, Math.min(window.innerHeight - 80, origTop + (e.clientY - startY)));
-        win.style.left = `${nx}px`;
-        win.style.top = `${ny}px`;
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          var openWins = Array.prototype.slice.call(document.querySelectorAll('.window-modal.open'));
+          if (!openWins.length) return;
+          openWins.sort(function (a, b) {
+            return Number(b.style.zIndex || 0) - Number(a.style.zIndex || 0);
+          });
+          openWins[0].classList.remove('open');
+        }
       });
 
-      const end = () => { dragging = false; };
-      header.addEventListener('pointerup', end);
-      header.addEventListener('pointercancel', end);
-    });
+      // 4. Drag & Drop untuk Ikon Desktop (Desktop saja)
+      document.querySelectorAll('.desktop-icon').forEach(function (icon) {
+        var dragging = false;
+        var moved = false;
+        var captured = false;
+        var startX = 0, startY = 0, origLeft = 0, origTop = 0;
 
-    // 6. Salin Email & Cetak PDF CV
-    const copyBtn = document.getElementById('btn-copy-email');
-    copyBtn.addEventListener('click', async () => {
-      const email = document.getElementById('email-value').textContent.trim();
-      try {
-        await navigator.clipboard.writeText(email);
-        copyBtn.textContent = 'Email Tersalin!';
-        setTimeout(() => (copyBtn.textContent = 'Salin Email'), 2000);
-      } catch {
-        window.prompt('Salin email secara manual:', email);
-      }
-    });
+        icon.addEventListener('pointerdown', function (e) {
+          if (window.innerWidth <= 680) return;
+          dragging = true;
+          moved = false;
+          captured = false;
+          icon.dataset.dragged = 'false';
+          var rect = icon.getBoundingClientRect();
+          startX = e.clientX;
+          startY = e.clientY;
+          origLeft = rect.left;
+          origTop = rect.top;
+        });
 
-    document.getElementById('btn-print-cv').addEventListener('click', () => {
-      window.print();
-    });
+        icon.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          var dx = e.clientX - startX;
+          var dy = e.clientY - startY;
+          if (!moved && Math.hypot(dx, dy) > 6) {
+            moved = true;
+            if (!captured && icon.setPointerCapture) {
+              try {
+                icon.setPointerCapture(e.pointerId);
+                captured = true;
+              } catch (_) {}
+            }
+          }
+          if (moved) {
+            icon.style.right = 'auto';
+            icon.style.bottom = 'auto';
+            icon.style.left = Math.max(8, Math.min(window.innerWidth - 92, origLeft + dx)) + 'px';
+            icon.style.top = Math.max(66, Math.min(window.innerHeight - 110, origTop + dy)) + 'px';
+          }
+        });
+
+        function endDrag() {
+          if (!dragging) return;
+          dragging = false;
+          if (moved) icon.dataset.dragged = 'true';
+        }
+        icon.addEventListener('pointerup', endDrag);
+        icon.addEventListener('pointercancel', endDrag);
+      });
+
+      // 5. Drag & Drop untuk Header Jendela Pop-Up
+      document.querySelectorAll('.window-header').forEach(function (header) {
+        var win = header.parentElement;
+        var dragging = false;
+        var startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+        header.addEventListener('pointerdown', function (e) {
+          if (window.innerWidth <= 680 || e.target.closest('button')) return;
+          dragging = true;
+          win.style.zIndex = String(++topZ);
+          var rect = win.getBoundingClientRect();
+          startX = e.clientX;
+          startY = e.clientY;
+          origLeft = rect.left;
+          origTop = rect.top;
+          if (header.setPointerCapture) {
+            try { header.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        });
+
+        header.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          var nx = Math.max(8, Math.min(window.innerWidth - 120, origLeft + (e.clientX - startX)));
+          var ny = Math.max(60, Math.min(window.innerHeight - 80, origTop + (e.clientY - startY)));
+          win.style.left = nx + 'px';
+          win.style.top = ny + 'px';
+        });
+
+        function endWinDrag() { dragging = false; }
+        header.addEventListener('pointerup', endWinDrag);
+        header.addEventListener('pointercancel', endWinDrag);
+      });
+
+      // 6. Simpan CV sebagai PDF
+      document.getElementById('btn-print-cv').addEventListener('click', function () {
+        window.print();
+      });
+    })();
   </script>
 
-  <!-- ============ AVATAR 3D GLOSSY (MENGIKUTI KURSOR & BERKEDIP) ============ -->
+  <!-- ============ AVATAR 3D THREE.JS (BUTUH HTTP/HTTPS SEPERTI VERCEL) ============ -->
   <script type="module">
     import * as THREE from 'three';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-    // Aktifkan baris ini jika nanti mau memuat file .glb avatar buatan sendiri:
+    // Aktifkan baris di bawah jika mau memuat file .glb avatar sendiri:
     // import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
     const box = document.getElementById('avatar-box');
@@ -1753,7 +1696,6 @@
     renderer.toneMappingExposure = 1.02;
     box.appendChild(renderer.domElement);
 
-    // Refleksi lembut studio agar tekstur glossy terlihat mewah
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.05).texture;
     pmrem.dispose();
@@ -1772,11 +1714,9 @@
     warmRim.position.set(3.5, -1.5, 2.5);
     scene.add(warmRim);
 
-    // Grup avatar utama yang menoleh ke kursor
     const avatar = new THREE.Group();
     scene.add(avatar);
 
-    // Kepala porcelain glossy pastel (chubby & cute)
     const skinMat = new THREE.MeshPhysicalMaterial({
       color: 0xfff1eb,
       roughness: 0.16,
@@ -1788,7 +1728,6 @@
     head.scale.set(1.04, 0.95, 0.96);
     avatar.add(head);
 
-    // Mata glossy + titik cahaya (catchlight)
     const eyeMat = new THREE.MeshPhysicalMaterial({
       color: 0x1c1722,
       roughness: 0.05,
@@ -1821,7 +1760,6 @@
     makeEye(leftEyeGroup, -1);
     makeEye(rightEyeGroup, 1);
 
-    // Pipi merona glossy (blush)
     const blushMat = new THREE.MeshPhysicalMaterial({
       color: 0xf7a8c2,
       roughness: 0.35,
@@ -1837,7 +1775,6 @@
       avatar.add(cheek);
     });
 
-    // Bibir pout kecil glossy
     const lipMat = new THREE.MeshPhysicalMaterial({
       color: 0xf28ba6,
       roughness: 0.12,
@@ -1849,7 +1786,6 @@
     lips.position.set(0, -0.29, 0.92);
     avatar.add(lips);
 
-    // Headphone pastel glossy (sentuhan identitas Content Creator)
     const bandMat = new THREE.MeshPhysicalMaterial({
       color: 0xcbe0ff,
       roughness: 0.14,
@@ -1895,7 +1831,6 @@
     });
     */
 
-    // Lacak kursor di seluruh layar
     const pointer = { x: 0, y: 0 };
     window.addEventListener('mousemove', (e) => {
       pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -1907,20 +1842,15 @@
     let nextBlink = 2.6;
 
     function renderFrame(t) {
-      // Menoleh halus mengikuti kursor
-      const targetRotY = pointer.x * 0.52;
-      const targetRotX = -pointer.y * 0.28;
-      avatar.rotation.y += (targetRotY - avatar.rotation.y) * 0.08;
-      avatar.rotation.x += (targetRotX - avatar.rotation.x) * 0.08;
+      avatar.rotation.y += (pointer.x * 0.52 - avatar.rotation.y) * 0.08;
+      avatar.rotation.x += (-pointer.y * 0.28 - avatar.rotation.x) * 0.08;
 
       if (!prefersReduced) {
         avatar.position.y = Math.sin(t * 1.8) * 0.055;
         avatar.rotation.z = Math.sin(t * 0.9) * 0.025;
 
-        // Kedipan mata berkala
         if (t > nextBlink) {
-          const blinkElapsed = t - nextBlink;
-          const phase = blinkElapsed / 0.16;
+          const phase = (t - nextBlink) / 0.16;
           if (phase < 1) {
             const scaleY = 1 - Math.sin(phase * Math.PI) * 0.88;
             leftEyeGroup.scale.y = scaleY;
