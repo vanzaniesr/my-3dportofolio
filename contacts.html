@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacts — Vanzanie Salsa Riffansa (@vanzasr)</title>
+  <meta
+    name="description"
+    content="Hubungi Vanzanie Salsa Riffansa (@vanzasr) untuk kolaborasi brand, rate card, atau peluang kerja kreatif."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --ink: #171c26;
+      --muted: #5a6b86;
+      --soft-ink: #6e7f98;
+      --ui-bg: rgba(255, 255, 255, 0.9);
+      --ui-border: rgba(255, 255, 255, 0.96);
+      --ui-shadow: 0 8px 24px rgba(48, 79, 138, 0.08), 0 1px 2px rgba(48, 79, 138, 0.05);
+      --card-shadow: 0 24px 60px rgba(42, 70, 126, 0.12), 0 2px 10px rgba(42, 70, 126, 0.05);
+      --accent-blue: #608de6;
+      --imsg-gray: #e9e9eb;
+      --imsg-blue: #007aff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: #dbe8fa;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ============ SKY CLOUD WALLPAPER ============ */
+    .wallpaper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 62% 48% at 50% 42%, rgba(255, 255, 255, 0.88) 0%, rgba(235, 243, 254, 0.38) 55%, transparent 100%),
+        radial-gradient(ellipse 55% 40% at 15% 15%, rgba(215, 232, 252, 0.9) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 38% at 88% 12%, rgba(208, 226, 250, 0.9) 0%, transparent 70%),
+        radial-gradient(ellipse 65% 55% at 10% 95%, rgba(168, 198, 240, 0.88) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 55% at 92% 94%, rgba(173, 201, 242, 0.88) 0%, transparent 65%),
+        linear-gradient(180deg, #d7e6f9 0%, #dbe8fa 42%, #c3d7f5 100%);
+      pointer-events: none;
+    }
+
+    .cloud {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.52);
+      filter: blur(50px);
+    }
+    .cloud-1 { width: 540px; height: 220px; top: 8%; left: 20%; animation: drift 26s ease-in-out infinite alternate; }
+    .cloud-2 { width: 480px; height: 210px; top: 44%; right: 12%; background: rgba(255, 255, 255, 0.42); animation: drift 32s ease-in-out infinite alternate-reverse; }
+    .cloud-3 { width: 580px; height: 240px; bottom: 8%; left: 28%; background: rgba(240, 246, 255, 0.45); animation: drift 28s ease-in-out infinite alternate; }
+
+    @keyframes drift {
+      from { transform: translateX(-18px) translateY(-6px); }
+      to { transform: translateX(22px) translateY(8px); }
+    }
+
+    /* ============ TOP FLOATING NAV BAR ============ */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 18px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .topbar > * {
+      pointer-events: auto;
+    }
+
+    .nav-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-main {
+      background: var(--ui-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--ui-border);
+      box-shadow: var(--ui-shadow);
+      border-radius: 10px;
+      padding: 5px 12px 5px 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-mark {
+      position: relative;
+      background: #ffffff;
+      border: 1.5px solid #9dbdf0;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #202838;
+      text-decoration: none;
+      line-height: 1;
+      transition: border-color 0.2s;
+    }
+    .brand-mark:hover { border-color: var(--accent-blue); }
+    .brand-mark::before,
+    .brand-mark::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #ffffff;
+      border: 1px solid #6b96e0;
+    }
+    .brand-mark::before { top: -2.5px; left: -2.5px; }
+    .brand-mark::after { bottom: -2.5px; right: -2.5px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      padding-left: 4px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #364154;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.18s, background 0.18s, box-shadow 0.18s;
+    }
+    .nav-btn:hover { color: #111622; background: rgba(139, 173, 232, 0.16); }
+    .nav-btn.active {
+      background: #eef3fb;
+      color: #111622;
+      box-shadow: inset 0 0 0 1px rgba(154, 180, 224, 0.35);
+    }
+    .nav-btn sup {
+      font-size: 0.58rem;
+      font-weight: 600;
+      color: #8b9bb5;
+      transform: translateY(-2px);
+    }
+
+    .pill-box {
+      background: var(--ui-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--ui-border);
+      box-shadow: var(--ui-shadow);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #2c3545;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+      flex-shrink: 0;
+    }
+
+    .btn-contact {
+      background: #181a1f;
+      color: #ffffff;
+      border: 1px solid #181a1f;
+      box-shadow: 0 8px 20px rgba(24, 26, 31, 0.2);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.18s, background 0.18s;
+    }
+    .btn-contact:hover { background: #2b303a; transform: translateY(-1px); }
+
+    /* ============ MAIN CENTERED CHAT LAYOUT ============ */
+    main {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: clamp(78px, 11vh, 108px) 16px 20px;
+    }
+
+    .page-head {
+      text-align: center;
+      margin-bottom: clamp(20px, 3.8vh, 34px);
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .page-head h1 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(1.06rem, 1.55vw, 1.28rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: #161b25;
+      line-height: 1.3;
+    }
+
+    .page-head p {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(1.02rem, 1.45vw, 1.22rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #6b7c95;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    /* ============ IMESSAGE CHAT CARD ============ */
+    .chat-card {
+      width: min(440px, 94vw);
+      height: clamp(445px, calc(100dvh - 230px), 610px);
+      background: #ffffff;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: cardRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(20px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Header inside card: Avatar + Name › */
+    .chat-header {
+      padding: 16px 18px 11px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.96);
+      flex-shrink: 0;
+    }
+
+    .profile-trigger {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      padding: 2px 10px;
+      border-radius: 12px;
+      transition: background 0.16s;
+    }
+    .profile-trigger:hover {
+      background: rgba(139, 173, 232, 0.1);
+    }
+
+    .chat-avatar-box {
+      width: 68px;
+      height: 68px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chat-avatar-box canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    .chat-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .avatar-fallback {
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1c222e;
+      letter-spacing: -0.01em;
+    }
+
+    .profile-name svg {
+      color: #9aa3b2;
+    }
+
+    /* Message Stream */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #ffffff;
+      scroll-behavior: smooth;
+    }
+
+    .chat-messages::-webkit-scrollbar {
+      width: 5px;
+    }
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 99px;
+    }
+
+    .chat-timestamp {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #8e94a0;
+      margin: 2px 0 10px;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 82%;
+    }
+    .msg-row.incoming {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+    .msg-row.outgoing {
+      align-self: flex-end;
+      align-items: flex-end;
+      margin-top: 8px;
+    }
+
+    .msg-bubble {
+      position: relative;
+      padding: 9px 14px;
+      font-size: 0.91rem;
+      line-height: 1.38;
+      letter-spacing: -0.01em;
+      border-radius: 18px;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .msg-bubble.incoming {
+      background: var(--imsg-gray);
+      color: #161b25;
+      border-bottom-left-radius: 14px;
+    }
+
+    .msg-bubble.incoming.tail {
+      border-bottom-left-radius: 4px;
+    }
+    .msg-bubble.incoming.tail::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: -6px;
+      width: 14px;
+      height: 14px;
+      background: var(--imsg-gray);
+      border-bottom-right-radius: 14px;
+      z-index: 0;
+    }
+    .msg-bubble.incoming.tail::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: -10px;
+      width: 10px;
+      height: 16px;
+      background: #ffffff;
+      border-bottom-right-radius: 10px;
+      z-index: 1;
+    }
+
+    .msg-bubble.outgoing {
+      background: var(--imsg-blue);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-bubble.outgoing::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: -6px;
+      width: 14px;
+      height: 14px;
+      background: var(--imsg-blue);
+      border-bottom-left-radius: 14px;
+      z-index: 0;
+    }
+    .msg-bubble.outgoing::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: -10px;
+      width: 10px;
+      height: 16px;
+      background: #ffffff;
+      border-bottom-left-radius: 10px;
+      z-index: 1;
+    }
+
+    .msg-status {
+      font-size: 0.66rem;
+      font-weight: 500;
+      color: #8e94a0;
+      margin: 4px 4px 2px;
+    }
+
+    .msg-pop {
+      animation: bubbleIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.28s; }
+    .delay-3 { animation-delay: 0.52s; }
+
+    @keyframes bubbleIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Typing dots */
+    .typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 2px;
+    }
+    .typing-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #8e94a0;
+      animation: typingPulse 1.1s ease-in-out infinite;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes typingPulse {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+      30% { transform: translateY(-3px); opacity: 1; }
+    }
+
+    /* Reply action buttons inside auto-reply bubble */
+    .reply-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .chip-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .chip-btn:hover { transform: translateY(-1px); }
+    .chip-primary { background: #181a1f; color: #ffffff; }
+    .chip-secondary { background: #ffffff; color: #1f2937; border-color: #d1d5db; }
+
+    /* ============ COMPOSER BAR (IMESSAGE INPUT) ============ */
+    .chat-composer {
+      padding: 10px 14px 12px;
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      background: rgba(250, 251, 253, 0.92);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .email-input {
+      width: 100%;
+      border: 1px solid #d7dce4;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .email-input::placeholder { color: #949ba8; }
+    .email-input:focus {
+      border-color: var(--imsg-blue);
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12);
+    }
+    .email-input.invalid {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+    }
+
+    .msg-pill-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      border: 1px solid #d7dce4;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 5px 5px 5px 14px;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .msg-pill-wrap:focus-within {
+      border-color: var(--imsg-blue);
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12);
+    }
+
+    .msg-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.85rem;
+      line-height: 1.38;
+      color: var(--ink);
+      resize: none;
+      max-height: 82px;
+      min-height: 22px;
+      padding: 3px 0;
+      outline: none;
+    }
+    .msg-input::placeholder { color: #949ba8; }
+
+    .send-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: #d1d5db;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.18s, transform 0.15s;
+    }
+    .send-btn.ready {
+      background: var(--imsg-blue);
+    }
+    .send-btn.ready:hover {
+      background: #0066d6;
+      transform: scale(1.06);
+    }
+
+    .composer-hint {
+      font-size: 0.68rem;
+      color: #7e8899;
+      padding: 0 4px;
+      min-height: 1em;
+    }
+    .composer-hint.error {
+      color: #dc2626;
+      font-weight: 500;
+    }
+
+    /* ============ BOTTOM BAR ============ */
+    .bottombar {
+      position: relative;
+      z-index: 30;
+      padding: 10px 24px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .copyright {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: rgba(63, 81, 114, 0.78);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #35445f;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 2px 0;
+      transition: color 0.18s;
+    }
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: #0e1726;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ============ MODAL INFO KONTAK LENGKAP ============ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(30, 48, 82, 0.2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .info-modal {
+      width: min(440px, 94vw);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 28px 70px rgba(27, 45, 84, 0.22);
+      overflow: hidden;
+      animation: winPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes winPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .window-header {
+      padding: 12px 16px;
+      background: rgba(241, 246, 254, 0.92);
+      border-bottom: 1px solid rgba(120, 148, 200, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .window-dots { display: flex; gap: 7px; }
+    .dot-btn { width: 12px; height: 12px; border-radius: 50%; border: none; cursor: pointer; }
+    .dot-red { background: #ff5f57; }
+    .dot-yellow { background: #febc2e; }
+    .dot-green { background: #28c840; }
+    .window-title { font-size: 0.8rem; font-weight: 700; color: #2f3b50; }
+    .window-close-text {
+      background: none; border: none; font-size: 0.74rem; font-weight: 600; color: #64748b; cursor: pointer;
+    }
+    .info-body { padding: 22px; }
+    .info-email-box {
+      background: #f2f7ff;
+      border: 1px solid #d7e5fb;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .info-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #5b7299;
+    }
+    .info-email {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 6px 0 12px;
+      word-break: break-all;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-dark,
+    .btn-light {
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-dark { background: #181a1f; color: #ffffff; }
+    .btn-light { background: #eef4fd; color: #213454; border-color: #d2e0f6; }
+
+    .channel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .channel-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: #f8fbff;
+      border: 1px solid #e1ebf9;
+      border-radius: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .channel-item:hover { transform: translateX(2px); border-color: #9dbdf0; }
+    .channel-handle { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 960px) {
+      .pill-clock { display: none; }
+    }
+    @media (max-width: 800px) {
+      .pill-status { display: none; }
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: 12px 12px 0; }
+      .nav-cluster:first-child { width: 100%; }
+      .nav-main {
+        width: 100%;
+        justify-content: space-between;
+        padding: 5px 8px 5px 6px;
+      }
+      .nav-links { gap: 2px; }
+      .nav-btn { padding: 5px 7px; font-size: 0.74rem; }
+      .btn-contact { display: none; }
+
+      main {
+        padding: 78px 12px 16px;
+      }
+      .chat-card {
+        width: 100%;
+        height: max(460px, calc(100dvh - 220px));
+        border-radius: 22px;
+      }
+      .bottombar {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 10px 16px 22px;
+        gap: 10px;
+      }
+      .footer-links {
+        justify-content: center;
+        gap: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .msg-pop, .chat-card, .page-head, .cloud {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <!-- Import Three.js via CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Latar langit biru pastel berawan -->
+  <div class="wallpaper" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <!-- Navigasi tetap di atas (seragam dengan index, about, works) -->
+  <header class="topbar">
+    <div class="nav-cluster">
+      <nav class="nav-main" aria-label="Navigasi utama">
+        <a href="index.html" class="brand-mark" title="Kembali ke Home">vz.sr</a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-btn"><sup>1</sup>Home</a></li>
+          <li><a href="about.html" class="nav-btn"><sup>2</sup>About</a></li>
+          <li><a href="works.html" class="nav-btn"><sup>3</sup>Works</a></li>
+          <li><a href="contacts.html" class="nav-btn active"><sup>4</sup>Contacts</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="nav-cluster">
+      <div class="pill-box pill-clock" id="live-clock" aria-label="Waktu saat ini di Bandung">
+        Thu 17 Dec, 18:58
+      </div>
+      <div class="pill-box pill-status">
+        <span class="status-dot"></span>
+        Open to collab &amp; roles
+      </div>
+      <button type="button" class="btn-contact" data-open-info>
+        Contact Me
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main>
+    <div class="page-head">
+      <h1>Get in touch with me!</h1>
+      <p>I&rsquo;m taking on new collabs &amp; work.</p>
+    </div>
+
+    <!-- KARTU CHAT ALA IMESSAGE -->
+    <section class="chat-card" aria-label="Kirim pesan ke Vanzanie">
+      <div class="chat-header">
+        <button type="button" class="profile-trigger" data-open-info title="Lihat detail kontak @vanzasr">
+          <div class="chat-avatar-box" id="chat-avatar-box">
+            <!--
+              CARA GANTI KE FOTO AVATAR .PNG SENDIRI:
+              Hapus <script type="module"> Three.js di bawah, ganti isi div ini menjadi:
+              <img src="./avatar.png" alt="Avatar Vanzanie" class="chat-avatar-img" />
+            -->
+            <!-- Fallback avatar SVG saat offline / file:// -->
+            <div class="avatar-fallback" id="avatar-fallback" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="58" height="58" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 31C12 19.4 20.95 10 32 10C43.05 10 52 19.4 52 31" stroke="#b7d3fa" stroke-width="5" stroke-linecap="round"/>
+                <rect x="7" y="27" width="8" height="15" rx="4" fill="#c7ddfc"/>
+                <rect x="49" y="27" width="8" height="15" rx="4" fill="#c7ddfc"/>
+                <ellipse cx="32" cy="34" rx="19" ry="18" fill="#fff0ea" stroke="#f0dfd8" stroke-width="1"/>
+                <ellipse cx="25" cy="33" rx="2.6" ry="3.2" fill="#1c1722"/>
+                <circle cx="25.9" cy="31.8" r="0.9" fill="#ffffff"/>
+                <ellipse cx="39" cy="33" rx="2.6" ry="3.2" fill="#1c1722"/>
+                <circle cx="39.9" cy="31.8" r="0.9" fill="#ffffff"/>
+                <ellipse cx="21" cy="39" rx="3.4" ry="1.8" fill="#f7a8c2" opacity="0.6"/>
+                <ellipse cx="43" cy="39" rx="3.4" ry="1.8" fill="#f7a8c2" opacity="0.6"/>
+                <path d="M29.2 40.5C30.4 42.2 33.6 42.2 34.8 40.5" stroke="#ee839f" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <span class="profile-name">
+            Vanzanie
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- Area gelembung chat -->
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+        <div class="chat-timestamp" id="chat-time">Today at 6:58 PM</div>
+
+        <div class="msg-row incoming msg-pop delay-1">
+          <div class="msg-bubble incoming">Hey there!</div>
+        </div>
+        <div class="msg-row incoming msg-pop delay-2">
+          <div class="msg-bubble incoming">Please send a message here along with your email address.</div>
+        </div>
+        <div class="msg-row incoming msg-pop delay-3">
+          <div class="msg-bubble incoming tail">For more contacts, check the bottom right hand corner of the page :)</div>
+        </div>
+      </div>
+
+      <!-- Form ketik email & pesan -->
+      <form class="chat-composer" id="chat-form" novalidate>
+        <input
+          type="email"
+          id="chat-email"
+          class="email-input"
+          placeholder="Your email address (e.g. name@brand.com)"
+          autocomplete="email"
+          aria-label="Alamat email kamu"
+        />
+        <div class="msg-pill-wrap">
+          <textarea
+            id="chat-msg"
+            class="msg-input"
+            rows="1"
+            placeholder="Message"
+            aria-label="Tulis pesan"
+          ></textarea>
+          <button type="submit" class="send-btn" id="chat-send-btn" aria-label="Kirim pesan">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="19" x2="12" y2="5"/>
+              <polyline points="5 12 12 5 19 12"/>
+            </svg>
+          </button>
+        </div>
+        <div class="composer-hint" id="composer-hint">Enter untuk kirim &bull; Shift+Enter baris baru</div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Bottom bar -->
+  <footer class="bottombar">
+    <div class="copyright">Copyright &copy; 2026 by Vanzanie Salsa Riffansa.</div>
+    <div class="footer-links">
+      <a href="https://www.tiktok.com/@vanzasr" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a href="https://www.instagram.com/vanzasr" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <button type="button" data-open-info>Email</button>
+      <a href="works.html#media-kit">Media Kit</a>
+      <a href="about.html#resume">Resume</a>
+    </div>
+  </footer>
+
+  <!-- Modal detail kontak langsung -->
+  <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true" aria-label="Detail kontak Vanzanie">
+    <div class="info-modal">
+      <div class="window-header">
+        <div class="window-dots">
+          <button type="button" class="dot-btn dot-red" data-close-info aria-label="Tutup"></button>
+          <span class="dot-btn dot-yellow"></span>
+          <span class="dot-btn dot-green"></span>
+        </div>
+        <span class="window-title">Vanzanie — Contacts</span>
+        <button type="button" class="window-close-text" data-close-info>Tutup</button>
+      </div>
+      <div class="info-body">
+        <div class="info-email-box">
+          <div class="info-label">Email Utama</div>
+          <div class="info-email" id="email-value">riffansa13@gmail.com</div>
+          <div class="modal-actions">
+            <a class="btn-dark" href="mailto:riffansa13@gmail.com?subject=Kolaborasi%20%2F%20Inquiry%20-%20%40vanzasr">Kirim Email</a>
+            <button type="button" class="btn-light" id="btn-copy-email">Salin Email</button>
+          </div>
+        </div>
+        <div class="channel-list">
+          <a href="https://www.tiktok.com/@vanzasr" target="_blank" rel="noopener noreferrer" class="channel-item">
+            <span>TikTok</span>
+            <span class="channel-handle">@vanzasr &rarr;</span>
+          </a>
+          <a href="https://www.instagram.com/vanzasr" target="_blank" rel="noopener noreferrer" class="channel-item">
+            <span>Instagram</span>
+            <span class="channel-handle">@vanzasr &rarr;</span>
+          </a>
+          <a href="works.html#media-kit" class="channel-item">
+            <span>Media Kit</span>
+            <span class="channel-handle">Lihat Works &rarr;</span>
+          </a>
+          <div class="channel-item" style="cursor: default;">
+            <span>Lokasi</span>
+            <span class="channel-handle">Bandung, Jawa Barat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SCRIPT UI & CHAT (JALAN DI VERCEL MAUPUN FILE:// LOKAL) ============ -->
+  <script>
+    (function () {
+      var EMAIL_TARGET = 'riffansa13@gmail.com';
+      var clockEl = document.getElementById('live-clock');
+      var chatTimeEl = document.getElementById('chat-time');
+
+      // 1. Live Clock Bandung (WIB) untuk topbar & timestamp chat
+      function updateClocks() {
+        var now = new Date();
+        var dayPart = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          weekday: 'short',
+          day: '2-digit',
+          month: 'short',
+        }).format(now).replace(',', '');
+        var time24 = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          hourCycle: 'h23',
+        }).format(now);
+        clockEl.textContent = dayPart + ', ' + time24;
+
+        var time12 = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Jakarta',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true,
+        }).format(now);
+        chatTimeEl.textContent = 'Today at ' + time12;
+      }
+      updateClocks();
+      setInterval(updateClocks, 15000);
+
+      // 2. Auto-resize textarea & tombol send aktif
+      var chatForm = document.getElementById('chat-form');
+      var chatMessages = document.getElementById('chat-messages');
+      var emailInput = document.getElementById('chat-email');
+      var msgInput = document.getElementById('chat-msg');
+      var sendBtn = document.getElementById('chat-send-btn');
+      var hintEl = document.getElementById('composer-hint');
+      var selectedTopic = 'Inquiry via Website';
+
+      function syncComposerState() {
+        msgInput.style.height = 'auto';
+        msgInput.style.height = Math.min(msgInput.scrollHeight, 82) + 'px';
+        sendBtn.classList.toggle('ready', msgInput.value.trim().length > 0);
+      }
+
+      function setHint(text, isError) {
+        hintEl.textContent = text;
+        hintEl.classList.toggle('error', Boolean(isError));
+      }
+
+      // 3. Baca parameter URL ?topik=... dari halaman Home / Works
+      var params = new URLSearchParams(window.location.search);
+      var topik = params.get('topik');
+      if (topik === 'brand') {
+        selectedTopic = 'Kolaborasi Brand & Rate Card';
+        msgInput.value = 'Halo Vanzanie! Kami tertarik mengajak kolaborasi brand dan ingin meminta rate card @vanzasr.';
+      } else if (topik === 'ugc') {
+        selectedTopic = 'Pembuatan Konten UGC';
+        msgInput.value = 'Halo Vanzanie! Kami ingin diskusi soal pembuatan konten UGC untuk produk kami.';
+      } else if (topik === 'career') {
+        selectedTopic = 'Peluang Kerja / Freelance';
+        msgInput.value = 'Halo Vanzanie! Ada peluang kerja sama kreatif yang ingin kami tawarkan.';
+      }
+      syncComposerState();
+
+      msgInput.addEventListener('input', function () {
+        syncComposerState();
+        if (hintEl.classList.contains('error')) {
+          setHint('Enter untuk kirim \u2022 Shift+Enter baris baru', false);
+        }
+      });
+
+      emailInput.addEventListener('input', function () {
+        emailInput.classList.remove('invalid');
+        if (hintEl.classList.contains('error')) {
+          setHint('Enter untuk kirim \u2022 Shift+Enter baris baru', false);
+        }
+      });
+
+      msgInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          chatForm.requestSubmit ? chatForm.requestSubmit() : chatForm.dispatchEvent(new Event('submit'));
+        }
+      });
+
+      function scrollChatBottom() {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function isValidEmail(val) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      }
+
+      chatForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var senderEmail = emailInput.value.trim();
+        var messageText = msgInput.value.trim();
+
+        if (!messageText) {
+          setHint('Tulis pesanmu dulu sebelum mengirim.', true);
+          msgInput.focus();
+          return;
+        }
+        if (!isValidEmail(senderEmail)) {
+          emailInput.classList.add('invalid');
+          setHint('Isi alamat email yang valid agar Vanzanie bisa membalas.', true);
+          emailInput.focus();
+          return;
+        }
+
+        // Hapus ekor tail dari pesan incoming sebelumnya bila mau rapi
+        var prevTails = chatMessages.querySelectorAll('.msg-bubble.incoming.tail');
+        prevTails.forEach(function (el) { el.classList.remove('tail'); });
+
+        // Tambah gelembung pesan keluar (biru) menggunakan textContent (aman dari XSS)
+        var outRow = document.createElement('div');
+        outRow.className = 'msg-row outgoing msg-pop';
+
+        var outBubble = document.createElement('div');
+        outBubble.className = 'msg-bubble outgoing';
+        outBubble.textContent = messageText;
+
+        var outStatus = document.createElement('div');
+        outStatus.className = 'msg-status';
+        outStatus.textContent = 'From ' + senderEmail;
+
+        outRow.appendChild(outBubble);
+        outRow.appendChild(outStatus);
+        chatMessages.appendChild(outRow);
+
+        msgInput.value = '';
+        syncComposerState();
+        setHint('Siap dikirim lewat email!', false);
+        scrollChatBottom();
+
+        // Buat draf email
+        var subject = '[' + selectedTopic + '] dari ' + senderEmail;
+        var body =
+          'Halo Vanzanie,\n\n' +
+          messageText +
+          '\n\n---\nEmail balas: ' + senderEmail + '\n';
+        var mailtoUrl =
+          'mailto:' + EMAIL_TARGET +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(body);
+        var fullCopyText = 'Kepada: ' + EMAIL_TARGET + '\nSubjek: ' + subject + '\n\n' + body;
+
+        // Tampilkan indikator mengetik sesaat lalu balasan transparan
+        var typingRow = document.createElement('div');
+        typingRow.className = 'msg-row incoming msg-pop';
+        var typingBubble = document.createElement('div');
+        typingBubble.className = 'msg-bubble incoming tail';
+        var dots = document.createElement('div');
+        dots.className = 'typing-dots';
+        dots.innerHTML = '<span></span><span></span><span></span>';
+        typingBubble.appendChild(dots);
+        typingRow.appendChild(typingBubble);
+
+        setTimeout(function () {
+          chatMessages.appendChild(typingRow);
+          scrollChatBottom();
+        }, 250);
+
+        setTimeout(function () {
+          typingRow.remove();
+
+          var replyRow = document.createElement('div');
+          replyRow.className = 'msg-row incoming msg-pop';
+
+          var replyBubble = document.createElement('div');
+          replyBubble.className = 'msg-bubble incoming tail';
+
+          var replyText = document.createElement('div');
+          replyText.textContent =
+            'Terima kasih! Karena halaman ini statis, klik tombol di bawah untuk langsung mengirim pesanmu ke ' +
+            EMAIL_TARGET + ' (atau salin drafnya).';
+
+          var actions = document.createElement('div');
+          actions.className = 'reply-actions';
+
+          var sendLink = document.createElement('a');
+          sendLink.href = mailtoUrl;
+          sendLink.className = 'chip-btn chip-primary';
+          sendLink.textContent = 'Kirim via Email';
+
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'chip-btn chip-secondary';
+          copyBtn.textContent = 'Salin Draf';
+          copyBtn.addEventListener('click', async function () {
+            try {
+              await navigator.clipboard.writeText(fullCopyText);
+              copyBtn.textContent = 'Tersalin!';
+              setTimeout(function () { copyBtn.textContent = 'Salin Draf'; }, 2200);
+            } catch (err) {
+              window.prompt('Salin draf pesan secara manual:', fullCopyText);
+            }
+          });
+
+          actions.appendChild(sendLink);
+          actions.appendChild(copyBtn);
+          replyBubble.appendChild(replyText);
+          replyBubble.appendChild(actions);
+          replyRow.appendChild(replyBubble);
+          chatMessages.appendChild(replyRow);
+          scrollChatBottom();
+        }, 900);
+      });
+
+      // 4. Modal info kontak (tombol Contact Me, Vanzanie ›, Email footer)
+      var infoModal = document.getElementById('info-modal');
+      document.querySelectorAll('[data-open-info]').forEach(function (el) {
+        el.addEventListener('click', function () { infoModal.classList.add('open'); });
+      });
+      document.querySelectorAll('[data-close-info]').forEach(function (el) {
+        el.addEventListener('click', function () { infoModal.classList.remove('open'); });
+      });
+      infoModal.addEventListener('click', function (e) {
+        if (e.target === infoModal) infoModal.classList.remove('open');
+      });
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') infoModal.classList.remove('open');
+      });
+
+      var copyEmailBtn = document.getElementById('btn-copy-email');
+      copyEmailBtn.addEventListener('click', async function () {
+        var emailVal = document.getElementById('email-value').textContent.trim();
+        try {
+          await navigator.clipboard.writeText(emailVal);
+          copyEmailBtn.textContent = 'Tersalin!';
+          setTimeout(function () { copyEmailBtn.textContent = 'Salin Email'; }, 2000);
+        } catch (err) {
+          window.prompt('Salin email secara manual:', emailVal);
+        }
+      });
+    })();
+  </script>
+
+  <!-- ============ AVATAR 3D THREE.JS MINI (BUTUH HTTP/HTTPS SEPERTI VERCEL) ============ -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const box = document.getElementById('chat-avatar-box');
+    const fallback = document.getElementById('avatar-fallback');
+    const scene = new THREE.Scene();
+
+    const width = box.clientWidth || 68;
+    const height = box.clientHeight || 68;
+
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 50);
+    camera.position.set(0, 0.04, 4.9);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance',
+    });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.02;
+
+    if (fallback) fallback.style.display = 'none';
+    box.appendChild(renderer.domElement);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.05).texture;
+    pmrem.dispose();
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+
+    const keyLight = new THREE.DirectionalLight(0xfff5f5, 1.35);
+    keyLight.position.set(3, 5, 5);
+    scene.add(keyLight);
+
+    const skyRim = new THREE.PointLight(0xa5c8ff, 5, 12);
+    skyRim.position.set(-3.5, 2, 2.5);
+    scene.add(skyRim);
+
+    const warmRim = new THREE.PointLight(0xfbcfe8, 4.5, 12);
+    warmRim.position.set(3.5, -1.5, 2.5);
+    scene.add(warmRim);
+
+    const avatar = new THREE.Group();
+    scene.add(avatar);
+
+    const skinMat = new THREE.MeshPhysicalMaterial({
+      color: 0xfff1eb,
+      roughness: 0.16,
+      metalness: 0.02,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.08,
+    });
+    const head = new THREE.Mesh(new THREE.SphereGeometry(1.0, 48, 48), skinMat);
+    head.scale.set(1.04, 0.95, 0.96);
+    avatar.add(head);
+
+    const eyeMat = new THREE.MeshPhysicalMaterial({
+      color: 0x1c1722,
+      roughness: 0.05,
+      metalness: 0.08,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.02,
+    });
+    const shineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+    const leftEye = new THREE.Group();
+    const rightEye = new THREE.Group();
+    const makeEye = (group, sign) => {
+      const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.115, 24, 24), eyeMat);
+      pupil.scale.set(0.95, 1.15, 0.45);
+      group.add(pupil);
+
+      const s1 = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 12), shineMat);
+      s1.position.set(0.032, 0.044, 0.05);
+      group.add(s1);
+
+      const s2 = new THREE.Mesh(new THREE.SphereGeometry(0.014, 10, 10), shineMat);
+      s2.position.set(-0.028, -0.036, 0.05);
+      group.add(s2);
+
+      group.position.set(sign * 0.34, -0.02, 0.905);
+      group.rotation.y = sign * 0.28;
+      avatar.add(group);
+    };
+    makeEye(leftEye, -1);
+    makeEye(rightEye, 1);
+
+    const blushMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf7a8c2,
+      roughness: 0.35,
+      transparent: true,
+      opacity: 0.58,
+    });
+    [-1, 1].forEach((side) => {
+      const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 20), blushMat);
+      cheek.scale.set(1.15, 0.65, 0.14);
+      cheek.position.set(side * 0.54, -0.22, 0.8);
+      cheek.rotation.y = side * 0.52;
+      cheek.rotation.x = 0.2;
+      avatar.add(cheek);
+    });
+
+    const lipMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf28ba6,
+      roughness: 0.12,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
+    });
+    const lips = new THREE.Mesh(new THREE.SphereGeometry(0.068, 20, 20), lipMat);
+    lips.scale.set(1.3, 0.72, 0.55);
+    lips.position.set(0, -0.29, 0.92);
+    avatar.add(lips);
+
+    const bandMat = new THREE.MeshPhysicalMaterial({
+      color: 0xcbe0ff,
+      roughness: 0.14,
+      metalness: 0.08,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.06,
+      iridescence: 0.45,
+      iridescenceIOR: 1.3,
+    });
+    const padMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      roughness: 0.25,
+      clearcoat: 0.7,
+    });
+
+    const headband = new THREE.Mesh(
+      new THREE.TorusGeometry(1.09, 0.085, 20, 64, Math.PI),
+      bandMat
+    );
+    headband.position.y = 0.02;
+    avatar.add(headband);
+
+    [-1, 1].forEach((side) => {
+      const cup = new THREE.Mesh(new THREE.SphereGeometry(0.32, 24, 24), bandMat);
+      cup.scale.set(0.45, 0.96, 0.96);
+      cup.position.set(side * 1.12, -0.02, 0);
+      avatar.add(cup);
+
+      const cushion = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.065, 16, 40), padMat);
+      cushion.rotation.y = Math.PI / 2;
+      cushion.position.set(side * 1.03, -0.02, 0);
+      avatar.add(cushion);
+    });
+
+    const pointer = { x: 0, y: 0 };
+    window.addEventListener('mousemove', (e) => {
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    });
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clock = new THREE.Clock();
+    let nextBlink = 2.6;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      avatar.rotation.y += (pointer.x * 0.45 - avatar.rotation.y) * 0.08;
+      avatar.rotation.x += (-pointer.y * 0.22 - avatar.rotation.x) * 0.08;
+
+      if (!prefersReduced) {
+        avatar.position.y = Math.sin(t * 1.8) * 0.04;
+
+        if (t > nextBlink) {
+          const phase = (t - nextBlink) / 0.16;
+          if (phase < 1) {
+            const sy = 1 - Math.sin(phase * Math.PI) * 0.88;
+            leftEye.scale.y = sy;
+            rightEye.scale.y = sy;
+          } else {
+            leftEye.scale.y = 1;
+            rightEye.scale.y = 1;
+            nextBlink = t + 2.8 + Math.random() * 2.5;
+          }
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
