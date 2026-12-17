@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Works — Vanzanie Salsa Riffansa (@vanzasr)</title>
+  <meta
+    name="description"
+    content="Portofolio konten pribadi, kolaborasi brand, dan media kit Vanzanie Salsa Riffansa (@vanzasr)."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --ink: #171c26;
+      --muted: #687992;
+      --soft-ink: #7d8ea6;
+      --ui-bg: rgba(255, 255, 255, 0.9);
+      --ui-border: rgba(255, 255, 255, 0.96);
+      --ui-shadow: 0 8px 24px rgba(48, 79, 138, 0.08), 0 1px 2px rgba(48, 79, 138, 0.05);
+      --card-shadow: 0 16px 38px rgba(42, 70, 126, 0.09), 0 2px 6px rgba(42, 70, 126, 0.04);
+      --accent-blue: #608de6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: #dbe8fa;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============ SKY CLOUD WALLPAPER ============ */
+    .wallpaper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 62% 48% at 50% 42%, rgba(255, 255, 255, 0.88) 0%, rgba(235, 243, 254, 0.38) 55%, transparent 100%),
+        radial-gradient(ellipse 55% 40% at 15% 15%, rgba(215, 232, 252, 0.9) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 38% at 88% 12%, rgba(208, 226, 250, 0.9) 0%, transparent 70%),
+        radial-gradient(ellipse 65% 55% at 10% 95%, rgba(168, 198, 240, 0.88) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 55% at 92% 94%, rgba(173, 201, 242, 0.88) 0%, transparent 65%),
+        linear-gradient(180deg, #d7e6f9 0%, #dbe8fa 42%, #c3d7f5 100%);
+      pointer-events: none;
+    }
+
+    .cloud {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.52);
+      filter: blur(50px);
+    }
+    .cloud-1 { width: 540px; height: 220px; top: 8%; left: 20%; animation: drift 26s ease-in-out infinite alternate; }
+    .cloud-2 { width: 480px; height: 210px; top: 44%; right: 12%; background: rgba(255, 255, 255, 0.42); animation: drift 32s ease-in-out infinite alternate-reverse; }
+    .cloud-3 { width: 580px; height: 240px; bottom: 8%; left: 28%; background: rgba(240, 246, 255, 0.45); animation: drift 28s ease-in-out infinite alternate; }
+
+    @keyframes drift {
+      from { transform: translateX(-18px) translateY(-6px); }
+      to { transform: translateX(22px) translateY(8px); }
+    }
+
+    /* ============ TOP FLOATING NAV BAR ============ */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 18px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .topbar > * {
+      pointer-events: auto;
+    }
+
+    .nav-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-main {
+      background: var(--ui-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--ui-border);
+      box-shadow: var(--ui-shadow);
+      border-radius: 10px;
+      padding: 5px 12px 5px 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-mark {
+      position: relative;
+      background: #ffffff;
+      border: 1.5px solid #9dbdf0;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #202838;
+      text-decoration: none;
+      line-height: 1;
+      transition: border-color 0.2s;
+    }
+    .brand-mark:hover { border-color: var(--accent-blue); }
+    .brand-mark::before,
+    .brand-mark::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #ffffff;
+      border: 1px solid #6b96e0;
+    }
+    .brand-mark::before { top: -2.5px; left: -2.5px; }
+    .brand-mark::after { bottom: -2.5px; right: -2.5px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      padding-left: 4px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #364154;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.18s, background 0.18s, box-shadow 0.18s;
+    }
+    .nav-btn:hover { color: #111622; background: rgba(139, 173, 232, 0.16); }
+    .nav-btn.active {
+      background: #eef3fb;
+      color: #111622;
+      box-shadow: inset 0 0 0 1px rgba(154, 180, 224, 0.35);
+    }
+    .nav-btn sup {
+      font-size: 0.58rem;
+      font-weight: 600;
+      color: #8b9bb5;
+      transform: translateY(-2px);
+    }
+
+    .pill-box {
+      background: var(--ui-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--ui-border);
+      box-shadow: var(--ui-shadow);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #2c3545;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+      flex-shrink: 0;
+    }
+
+    .btn-contact {
+      background: #181a1f;
+      color: #ffffff;
+      border: 1px solid #181a1f;
+      box-shadow: 0 8px 20px rgba(24, 26, 31, 0.2);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.18s, background 0.18s;
+    }
+    .btn-contact:hover { background: #2b303a; transform: translateY(-1px); }
+
+    /* ============ MAIN LAYOUT ============ */
+    main {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+    }
+
+    /* --- HERO STATEMENT (LAPANG & TWO-TONE SEPERTI REFERENSI) --- */
+    .works-hero {
+      padding: clamp(195px, 34vh, 285px) 24px clamp(110px, 18vh, 165px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-statement {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(1.06rem, 1.48vw, 1.32rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.45;
+      color: #161b25;
+      max-width: 720px;
+      text-wrap: balance;
+    }
+
+    .hero-statement .muted-part {
+      color: #6b7c96;
+      font-weight: 500;
+    }
+
+    /* Filter sangat minimalis di bawah tagline */
+    .filter-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+    }
+
+    .filter-link {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #6d809c;
+      cursor: pointer;
+      padding: 4px 2px;
+      position: relative;
+      transition: color 0.18s;
+    }
+    .filter-link:hover {
+      color: #161b25;
+    }
+    .filter-link.active {
+      color: #161b25;
+      font-weight: 600;
+    }
+    .filter-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      border-radius: 2px;
+      background: #161b25;
+    }
+
+    /* --- 3-COLUMN GALLERY GRID (LARGE CLEAN ROUNDED CARDS) --- */
+    .gallery-wrap {
+      width: min(1320px, 95%);
+      margin: 0 auto;
+      padding-bottom: 84px;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px 20px;
+    }
+
+    .work-card {
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .work-card:nth-child(2) { animation-delay: 0.06s; }
+    .work-card:nth-child(3) { animation-delay: 0.12s; }
+    .work-card:nth-child(4) { animation-delay: 0.18s; }
+    .work-card:nth-child(5) { animation-delay: 0.24s; }
+    .work-card:nth-child(6) { animation-delay: 0.3s; }
+
+    .work-card:hover {
+      transform: translateY(-5px);
+    }
+    .work-card:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 6px;
+      border-radius: 18px;
+    }
+    .work-card.hidden {
+      display: none;
+    }
+
+    .work-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: #f5f5f7;
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow: var(--card-shadow);
+      transition: box-shadow 0.25s ease;
+    }
+    .work-card:hover .work-thumb {
+      box-shadow: 0 24px 50px rgba(42, 70, 126, 0.16);
+    }
+
+    .work-thumb-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .work-card:hover .work-thumb-inner {
+      transform: scale(1.035);
+    }
+
+    .work-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    /* Caption tipis di bawah thumbnail agar kartu tetap bersih tanpa teks menumpuk */
+    .work-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 0 4px;
+    }
+    .work-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #161b25;
+      letter-spacing: -0.015em;
+    }
+    .work-meta-tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #6b7d98;
+      white-space: nowrap;
+    }
+
+    /* --- ARTWORK MOCKUP PLACEHOLDER (SIAP DIGANTI FOTO ASLI) --- */
+    /* 1. Editorial Clean Screen (nuansa kartu kiri referensi) */
+    .art-editorial {
+      background: #f2f2f3;
+      align-items: flex-end;
+      padding: 28px 28px 0;
+    }
+    .mini-screen {
+      width: 78%;
+      height: 82%;
+      background: #ffffff;
+      border-radius: 14px 14px 0 0;
+      border: 4px solid #1e1e22;
+      border-bottom: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      padding: 12px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .mini-nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+    }
+    .mini-dot-sm { width: 10px; height: 10px; border-radius: 50%; background: #e5e7eb; }
+    .mini-bar-group { display: flex; gap: 5px; }
+    .mini-bar-sm { width: 20px; height: 4px; border-radius: 4px; background: #e5e7eb; }
+    .mini-pill-black { width: 28px; height: 10px; border-radius: 99px; background: #181a1f; }
+    .mini-eyebrow {
+      width: 48px;
+      height: 4px;
+      border-radius: 4px;
+      background: #cbd5e1;
+      margin-top: 4px;
+    }
+    .mini-headline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.88rem, 1.15vw, 1.06rem);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: #181a1f;
+      max-width: 180px;
+    }
+    .mini-sub {
+      width: 68%;
+      height: 4px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      margin-top: 4px;
+    }
+
+    /* 2. Sunlit Sky & Horizon (nuansa kartu tengah referensi) */
+    .art-sunlit {
+      background:
+        radial-gradient(circle at 72% 42%, rgba(255, 255, 255, 0.96) 0%, rgba(246, 249, 255, 0.72) 26%, rgba(190, 206, 224, 0.35) 55%, transparent 78%),
+        linear-gradient(180deg, #b6c8db 0%, #dde6ef 48%, #f6f7f5 100%);
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    .sunlit-frame {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 54%;
+      background: linear-gradient(160deg, #27322e 0%, #3d473d 48%, #1d2623 100%);
+      clip-path: polygon(0 28%, 38% 0, 58% 36%, 58% 100%, 0 100%);
+      opacity: 0.92;
+    }
+    .sunlit-glow {
+      position: absolute;
+      top: 18%;
+      right: 12%;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 252, 240, 0.35) 50%, transparent 72%);
+    }
+    .art-minimal-tag {
+      position: absolute;
+      bottom: 18px;
+      right: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(25, 32, 42, 0.58);
+      z-index: 1;
+    }
+
+    /* 3. Golden Soft Botanical (nuansa kartu kanan referensi) */
+    .art-golden {
+      background:
+        radial-gradient(ellipse 55% 48% at 28% 72%, #c9a64c 0%, rgba(201, 166, 76, 0.25) 55%, transparent 80%),
+        radial-gradient(ellipse 52% 55% at 62% 76%, #6f7c4f 0%, rgba(111, 124, 79, 0.2) 60%, transparent 85%),
+        radial-gradient(ellipse 40% 35% at 88% 75%, #89966e 0%, transparent 75%),
+        linear-gradient(180deg, #b6c2cb 0%, #c6d0d6 45%, #d6dad7 100%);
+      overflow: hidden;
+    }
+    .golden-orb-1 {
+      position: absolute;
+      bottom: -24px;
+      left: 10%;
+      width: 48%;
+      height: 62%;
+      border-radius: 58% 42% 0 0;
+      background: radial-gradient(circle at 45% 25%, #e2c56b 0%, #b59445 55%, #756b3a 100%);
+      filter: blur(8px);
+      opacity: 0.85;
+    }
+    .golden-orb-2 {
+      position: absolute;
+      bottom: -30px;
+      left: 42%;
+      width: 46%;
+      height: 70%;
+      border-radius: 50% 50% 0 0;
+      background: radial-gradient(circle at 48% 22%, #a8b065 0%, #6d7946 58%, #475234 100%);
+      filter: blur(9px);
+      opacity: 0.88;
+    }
+
+    /* 4. Soft Cobalt Tech Review */
+    .art-tech {
+      background: linear-gradient(145deg, #e7f0ff 0%, #cfdffd 55%, #b8d0f8 100%);
+      padding: 26px;
+    }
+    .tech-phone {
+      width: 52%;
+      max-width: 170px;
+      aspect-ratio: 9 / 15;
+      border-radius: 22px;
+      background: #141821;
+      padding: 8px;
+      box-shadow: 0 22px 44px rgba(32, 59, 118, 0.24);
+      transform: rotate(-4deg);
+    }
+    .tech-phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 12px;
+    }
+    .tech-pill {
+      align-self: flex-start;
+      background: #2563eb;
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
+    .tech-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tech-lines span {
+      height: 6px;
+      border-radius: 4px;
+      background: rgba(30, 58, 138, 0.14);
+    }
+    .tech-lines span:first-child { width: 85%; background: rgba(30, 58, 138, 0.35); }
+    .tech-lines span:last-child { width: 60%; }
+
+    /* 5. Blush Skincare / Beauty */
+    .art-beauty {
+      background: linear-gradient(145deg, #f9edf1 0%, #f1dce6 52%, #e4e4f7 100%);
+      padding: 28px;
+    }
+    .beauty-bottle {
+      width: 68px;
+      height: 122px;
+      border-radius: 24px 24px 16px 16px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #fff;
+      box-shadow: 0 22px 40px rgba(154, 72, 114, 0.14);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .beauty-bottle::before {
+      content: '';
+      position: absolute;
+      top: -18px;
+      width: 26px;
+      height: 18px;
+      border-radius: 6px 6px 2px 2px;
+      background: #e6c6d4;
+    }
+    .beauty-label {
+      width: 72%;
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid rgba(206, 146, 174, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #a15578;
+    }
+    .beauty-shadow {
+      position: absolute;
+      bottom: 24%;
+      right: 26%;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      filter: blur(18px);
+    }
+
+    /* 6. Warm Studio UGC */
+    .art-ugc {
+      background: linear-gradient(145deg, #f7efe5 0%, #ede0d1 55%, #dfcbb6 100%);
+      padding: 26px;
+      gap: 14px;
+    }
+    .ugc-frame {
+      width: 26%;
+      aspect-ratio: 9 / 16;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 24px rgba(102, 74, 48, 0.12);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+    .ugc-frame:nth-child(2) {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.94);
+    }
+    .ugc-line {
+      height: 4px;
+      border-radius: 4px;
+      background: #d8c2ab;
+    }
+    .ugc-line.short { width: 58%; background: #bfa184; }
+
+    /* ============ MEDIA KIT SECTION ============ */
+    #media-kit {
+      scroll-margin-top: 96px;
+      width: min(1320px, 95%);
+      margin: 0 auto 64px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      border-radius: 20px;
+      box-shadow: var(--card-shadow);
+      padding: 36px 34px;
+    }
+
+    .mk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .mk-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #546d99;
+      margin-bottom: 6px;
+    }
+    .mk-head h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.38rem, 2.4vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .mk-head p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-top: 4px;
+      line-height: 1.55;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: linear-gradient(145deg, #f4f8ff, #edf3fd);
+      border: 1px solid #d9e6fa;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .stat-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: #546888;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .service-card {
+      background: #f8fbff;
+      border: 1px solid #e1ebf9;
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .service-card h3 {
+      font-size: 0.94rem;
+      margin-bottom: 6px;
+    }
+    .service-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-dark,
+    .btn-light {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.16s, background 0.16s;
+    }
+    .btn-dark { background: #181a1f; color: #fff; border: 1px solid #181a1f; }
+    .btn-dark:hover { background: #2c313d; transform: translateY(-1px); }
+    .btn-light { background: #eef4fd; color: #213454; border: 1px solid #d2e0f6; }
+    .btn-light:hover { background: #e1ebfa; }
+
+    /* ============ MODAL DETAIL KARYA ============ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(30, 48, 82, 0.22);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .window-modal {
+      width: min(600px, 94vw);
+      max-height: 88vh;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #fff;
+      border-radius: 18px;
+      box-shadow: 0 28px 70px rgba(27, 45, 84, 0.24);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: winPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes winPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .window-header {
+      padding: 12px 16px;
+      background: rgba(241, 246, 254, 0.92);
+      border-bottom: 1px solid rgba(120, 148, 200, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .window-dots { display: flex; gap: 7px; }
+    .dot-btn { width: 12px; height: 12px; border-radius: 50%; border: none; cursor: pointer; }
+    .dot-red { background: #ff5f57; }
+    .dot-yellow { background: #febc2e; }
+    .dot-green { background: #28c840; }
+    .window-title { font-size: 0.8rem; font-weight: 700; color: #2f3b50; }
+    .window-close-text {
+      background: none;
+      border: none;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .window-close-text:hover { color: #111827; }
+
+    .window-scroll {
+      overflow-y: auto;
+    }
+    .modal-cover-slot {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #f1f5f9;
+      border-bottom: 1px solid rgba(120, 148, 200, 0.14);
+    }
+    .modal-cover-slot .work-thumb-inner {
+      transform: none !important;
+    }
+    .window-body {
+      padding: 22px 24px 24px;
+    }
+    .window-body h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .modal-meta {
+      background: #f3f7fd;
+      border: 1px solid #dce7f8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+    }
+    .meta-lbl {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6b7d98;
+      margin-bottom: 2px;
+    }
+    .meta-val {
+      font-weight: 600;
+      color: #1f2b3f;
+    }
+    .window-body p {
+      font-size: 0.9rem;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    /* ============ FOOTER ============ */
+    .bottombar {
+      position: relative;
+      z-index: 20;
+      padding: 12px 24px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .copyright {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: rgba(63, 81, 114, 0.82);
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #35445f;
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      color: #0e1726;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 980px) {
+      .pill-clock { display: none; }
+      .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .services-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 800px) {
+      .pill-status { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 12px 12px 0; }
+      .nav-cluster:first-child { width: 100%; }
+      .nav-main {
+        width: 100%;
+        justify-content: space-between;
+        padding: 5px 8px 5px 6px;
+      }
+      .nav-links { gap: 2px; }
+      .nav-btn { padding: 5px 7px; font-size: 0.74rem; }
+      .btn-contact { display: none; }
+
+      .works-hero {
+        padding: 138px 20px 58px;
+      }
+      .works-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      #media-kit {
+        padding: 24px 20px;
+      }
+      .modal-meta {
+        grid-template-columns: 1fr;
+      }
+      .bottombar {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .footer-links {
+        justify-content: center;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Latar langit biru pastel berawan -->
+  <div class="wallpaper" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <!-- Navigasi tetap di atas (seragam dengan index, about, contacts) -->
+  <header class="topbar">
+    <div class="nav-cluster">
+      <nav class="nav-main" aria-label="Navigasi utama">
+        <a href="index.html" class="brand-mark" title="Kembali ke Home">vz.sr</a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-btn"><sup>1</sup>Home</a></li>
+          <li><a href="about.html" class="nav-btn"><sup>2</sup>About</a></li>
+          <li><a href="works.html" class="nav-btn active"><sup>3</sup>Works</a></li>
+          <li><a href="contacts.html" class="nav-btn"><sup>4</sup>Contacts</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="nav-cluster">
+      <div class="pill-box pill-clock" id="live-clock" aria-label="Waktu saat ini di Bandung">
+        Thu 17 Dec, 18:52
+      </div>
+      <div class="pill-box pill-status">
+        <span class="status-dot"></span>
+        Open to collab &amp; roles
+      </div>
+      <a href="contacts.html" class="btn-contact">
+        Contact Me
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO TWO-TONE TAGLINE (LAPANG SEPERTI REFERENSI) -->
+    <section class="works-hero">
+      <h1 class="hero-statement">
+        Built on authenticity.
+        <span class="muted-part">Obsessed with stories that connect.</span>
+      </h1>
+
+      <!-- Filter teks minimalis -->
+      <nav class="filter-strip" aria-label="Filter kategori karya">
+        <button type="button" class="filter-link active" data-cat-filter="all">All</button>
+        <button type="button" class="filter-link" data-cat-filter="personal">Daily Vlog</button>
+        <button type="button" class="filter-link" data-cat-filter="beauty">Beauty &amp; Fashion</button>
+        <button type="button" class="filter-link" data-cat-filter="tech">Tech &amp; Edu</button>
+        <button type="button" class="filter-link" data-cat-filter="brand">Brand Collab</button>
+      </nav>
+    </section>
+
+    <!-- 2. GRID 3 KOLOM KARTU VISUAL BESAR -->
+    <section class="gallery-wrap" aria-label="Daftar portofolio">
+      <div class="works-grid" id="works-grid">
+
+        <!-- KARTU 1 -->
+        <button
+          type="button"
+          class="work-card"
+          data-cat="brand"
+          data-title="[Nama Brand Collab #1]"
+          data-cat-label="Brand Collab • Reels / TikTok"
+          data-deliverables="1 Video + 2 Story"
+          data-metric="[Isi Views / Engagement]"
+          data-desc="Integrasi soft-selling produk dalam keseharian yang terasa natural. Ganti deskripsi ini dengan brief, konsep hook 3 detik pertama, dan pencapaian kampanye."
+          data-url="https://www.instagram.com/vanzasr"
+        >
+          <div class="work-thumb">
+            <div class="work-thumb-inner art-editorial">
+              <!-- Untuk mengganti ke foto cover asli, upload ke GitHub lalu uncomment baris ini:
+              <img src="./karya-1.jpg" alt="[Nama Brand Collab #1]" /> -->
+              <div class="mini-screen" aria-hidden="true">
+                <div class="mini-nav">
+                  <span class="mini-dot-sm"></span>
+                  <div class="mini-bar-group">
+                    <span class="mini-bar-sm"></span>
+                    <span class="mini-bar-sm"></span>
+                    <span class="mini-bar-sm"></span>
+                  </div>
+                  <span class="mini-pill-black"></span>
+                </div>
+                <span class="mini-eyebrow"></span>
+                <div class="mini-headline">Stories that<br>actually convert.</div>
+                <span class="mini-sub"></span>
+              </div>
+            </div>
+          </div>
+          <div class="work-caption">
+            <span class="work-title">[Nama Brand Collab #1]</span>
+            <span class="work-meta-tag">Brand Collab</span>
+          </div>
+        </button>
+
+        <!-- KARTU 2 -->
+        <button
+          type="button"
+          class="work-card"
+          data-cat="personal"
+          data-title="[Judul Daily Vlog / Storytelling]"
+          data-cat-label="Daily Vlog • TikTok"
+          data-deliverables="Short-Form Video"
+          data-metric="[Isi Views / Likes]"
+          data-desc="Vlog keseharian di Bandung dengan transisi rapi, pencahayaan hangat, dan voice-over ringan yang terasa dekat dengan penonton."
+          data-url="https://www.tiktok.com/@vanzasr"
+        >
+          <div class="work-thumb">
+            <div class="work-thumb-inner art-sunlit">
+              <!-- <img src="./karya-2.jpg" alt="[Judul Daily Vlog]" /> -->
+              <div class="sunlit-glow" aria-hidden="true"></div>
+              <div class="sunlit-frame" aria-hidden="true"></div>
+              <span class="art-minimal-tag">Bandung Journal</span>
+            </div>
+          </div>
+          <div class="work-caption">
+            <span class="work-title">[Judul Daily Vlog]</span>
+            <span class="work-meta-tag">Daily Vlog</span>
+          </div>
+        </button>
+
+        <!-- KARTU 3 -->
+        <button
+          type="button"
+          class="work-card"
+          data-cat="beauty"
+          data-title="[Judul Beauty / GRWM Reel]"
+          data-cat-label="Beauty & Fashion • Reels"
+          data-deliverables="Reels & Styling"
+          data-metric="[Isi Views / Saves]"
+          data-desc="Padu padan kasual dan rutinitas perawatan diri dengan visual lembut yang mudah diikuti serta tinggi tingkat simpan (saves)."
+          data-url="https://www.instagram.com/vanzasr"
+        >
+          <div class="work-thumb">
+            <div class="work-thumb-inner art-golden">
+              <!-- <img src="./karya-3.jpg" alt="[Judul Beauty / GRWM Reel]" /> -->
+              <div class="golden-orb-1" aria-hidden="true"></div>
+              <div class="golden-orb-2" aria-hidden="true"></div>
+              <span class="art-minimal-tag">Golden Hour Look</span>
+            </div>
+          </div>
+          <div class="work-caption">
+            <span class="work-title">[Judul Beauty &amp; GRWM]</span>
+            <span class="work-meta-tag">Beauty &amp; Fashion</span>
+          </div>
+        </button>
+
+        <!-- KARTU 4 -->
+        <button
+          type="button"
+          class="work-card"
+          data-cat="tech"
+          data-title="[Judul Tech Review / Edukasi]"
+          data-cat-label="Tech & Edu • TikTok"
+          data-deliverables="Tutorial / Review"
+          data-metric="[Isi Views / Shares]"
+          data-desc="Penjelasan fitur aplikasi dan tips digital secara praktis dalam format langkah demi langkah yang mudah dipahami."
+          data-url="https://www.tiktok.com/@vanzasr"
+        >
+          <div class="work-thumb">
+            <div class="work-thumb-inner art-tech">
+              <!-- <img src="./karya-4.jpg" alt="[Judul Tech Review]" /> -->
+              <div class="tech-phone" aria-hidden="true">
+                <div class="tech-phone-screen">
+                  <span class="tech-pill">TIPS</span>
+                  <div class="tech-lines">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="work-caption">
+            <span class="work-title">[Judul Tech &amp; Edukasi]</span>
+            <span class="work-meta-tag">Tech &amp; Edu</span>
+          </div>
+        </button>
+
+        <!-- KARTU 5 -->
+        <button
+          type="button"
+          class="work-card"
+          data-cat="brand"
+          data-title="[Nama Brand Collab #2]"
+          data-cat-label="Brand Collab • Skincare"
+          data-deliverables="1 TikTok + Mirror IG"
+          data-metric="[Isi Campaign / Hasil]"
+          data-desc="Ulasan produk jujur dan estetik dengan fokus pada tekstur, cara pakai, dan kesan pemakaian harian."
+          data-url="https://www.instagram.com/vanzasr"
+        >
+          <div class="work-thumb">
+            <div class="work-thumb-inner art-beauty">
+              <!-- <img src="./karya-5.jpg" alt="[Nama Brand Collab #2]" /> -->
+              <div class="beauty-shadow" aria-hidden="true"></div>
+              <div class="beauty-bottle" aria-hidden="true">
+                <div class="beauty-label">GLOW</div>
+              </div>
+            </div>
+          </div>
+          <div class="work-caption">
+            <span class="work-title">[Nama Brand Collab #2]</span>
+            <span class="work-meta-tag">Brand Collab</span>
+          </div>
+        </button>
+
+        <!-- KARTU 6 -->
+        <button
+          type="button"
+          class="work-card"
+          data-cat="brand"
+          data-title="[Nama Brand Collab #3 — UGC]"
+          data-cat-label="Brand Collab • UGC"
+          data-deliverables="Aset Vertikal 9:16"
+          data-metric="[Isi Campaign / Feedback]"
+          data-desc="Produksi aset video vertikal UGC siap tayang untuk akun media sosial maupun kebutuhan iklan digital brand."
+          data-url="https://www.tiktok.com/@vanzasr"
+        >
+          <div class="work-thumb">
+            <div class="work-thumb-inner art-ugc">
+              <!-- <img src="./karya-6.jpg" alt="[Nama Brand Collab #3]" /> -->
+              <div class="ugc-frame" aria-hidden="true">
+                <span class="ugc-line short"></span>
+                <span class="ugc-line"></span>
+              </div>
+              <div class="ugc-frame" aria-hidden="true">
+                <span class="ugc-line short"></span>
+                <span class="ugc-line"></span>
+              </div>
+              <div class="ugc-frame" aria-hidden="true">
+                <span class="ugc-line short"></span>
+                <span class="ugc-line"></span>
+              </div>
+            </div>
+          </div>
+          <div class="work-caption">
+            <span class="work-title">[Nama Brand Collab #3]</span>
+            <span class="work-meta-tag">UGC</span>
+          </div>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- 3. MEDIA KIT SECTION -->
+    <section id="media-kit" aria-label="Media Kit">
+      <div class="mk-head">
+        <div>
+          <div class="mk-eyebrow">Media Kit</div>
+          <h2>Ringkasan Audiens &amp; Layanan Brand</h2>
+          <p>Untuk brand, agensi, atau tim marketing yang tertarik berkolaborasi dengan <strong>@vanzasr</strong>.</p>
+        </div>
+        <div class="cta-row">
+          <a href="contacts.html?topik=brand" class="btn-dark">Minta Rate Card</a>
+          <a href="about.html#resume" class="btn-light">Lihat Resume (PDF)</a>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val">1.500+</div>
+          <div class="stat-lbl">Followers (@vanzasr)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">[Isi ER%]</div>
+          <div class="stat-lbl">Engagement Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">[Avg Views]</div>
+          <div class="stat-lbl">Rata-rata Tayangan</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">Bandung</div>
+          <div class="stat-lbl">Domisili &bull; Remote &amp; Lokal</div>
+        </div>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Sponsored TikTok / Reels</h3>
+          <p>Riset ide, naskah, pengambilan gambar, editing, hingga publikasi sesuai timeline brief.</p>
+        </div>
+        <div class="service-card">
+          <h3>Product Review &amp; Edukasi</h3>
+          <p>Ulasan jujur yang ringan untuk kategori beauty, fashion, lifestyle, maupun tech.</p>
+        </div>
+        <div class="service-card">
+          <h3>UGC / Aset Konten Brand</h3>
+          <p>Video vertikal 9:16 siap tayang untuk akun media sosial maupun materi iklan brand.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bottombar">
+    <div class="copyright">Copyright &copy; 2026 by Vanzanie Salsa Riffansa.</div>
+    <div class="footer-links">
+      <a href="https://www.tiktok.com/@vanzasr" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a href="https://www.instagram.com/vanzasr" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="contacts.html">Email</a>
+      <a href="#media-kit">Media Kit</a>
+      <a href="about.html#resume">Resume</a>
+    </div>
+  </footer>
+
+  <!-- MODAL PREVIEW DETAIL KARYA -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-label="Detail karya">
+    <div class="window-modal">
+      <div class="window-header">
+        <div class="window-dots">
+          <button type="button" class="dot-btn dot-red" data-close-modal aria-label="Tutup"></button>
+          <span class="dot-btn dot-yellow"></span>
+          <span class="dot-btn dot-green"></span>
+        </div>
+        <span class="window-title">Case Study</span>
+        <button type="button" class="window-close-text" data-close-modal>Tutup</button>
+      </div>
+      <div class="window-scroll">
+        <div class="modal-cover-slot" id="modal-cover"></div>
+        <div class="window-body">
+          <h3 id="modal-title">Judul Karya</h3>
+          <div class="modal-meta">
+            <div>
+              <span class="meta-lbl">Kategori</span>
+              <span class="meta-val" id="modal-cat">-</span>
+            </div>
+            <div>
+              <span class="meta-lbl">Format</span>
+              <span class="meta-val" id="modal-deliv">-</span>
+            </div>
+            <div>
+              <span class="meta-lbl">Hasil</span>
+              <span class="meta-val" id="modal-metric">-</span>
+            </div>
+          </div>
+          <p id="modal-desc">Deskripsi karya.</p>
+          <div class="cta-row">
+            <a id="modal-link" href="https://www.tiktok.com/@vanzasr" target="_blank" rel="noopener noreferrer" class="btn-dark">Tonton Video</a>
+            <a href="contacts.html?topik=brand" class="btn-light">Ajak Collab Serupa</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Live Clock Bandung (WIB)
+      var clockEl = document.getElementById('live-clock');
+      function updateClock() {
+        var now = new Date();
+        var dayPart = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          weekday: 'short',
+          day: '2-digit',
+          month: 'short',
+        }).format(now).replace(',', '');
+        var timePart = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          hourCycle: 'h23',
+        }).format(now);
+        clockEl.textContent = dayPart + ', ' + timePart;
+      }
+      updateClock();
+      setInterval(updateClock, 10000);
+
+      // 2. Filter kategori + dukungan URL ?cat=...
+      var allowed = ['all', 'personal', 'beauty', 'tech', 'brand'];
+      var filterBtns = document.querySelectorAll('.filter-link');
+      var cards = document.querySelectorAll('.work-card');
+
+      function applyFilter(cat) {
+        var target = allowed.indexOf(cat) !== -1 ? cat : 'all';
+        filterBtns.forEach(function (b) {
+          b.classList.toggle('active', b.dataset.catFilter === target);
+        });
+        cards.forEach(function (c) {
+          var show = target === 'all' || c.dataset.cat === target;
+          c.classList.toggle('hidden', !show);
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.dataset.catFilter);
+        });
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      if (params.has('cat')) {
+        applyFilter(params.get('cat'));
+      }
+
+      // 3. Modal preview detail karya (otomatis menyalin thumbnail kartu)
+      var modal = document.getElementById('detail-modal');
+      var mCover = document.getElementById('modal-cover');
+      var mTitle = document.getElementById('modal-title');
+      var mCat = document.getElementById('modal-cat');
+      var mDeliv = document.getElementById('modal-deliv');
+      var mMetric = document.getElementById('modal-metric');
+      var mDesc = document.getElementById('modal-desc');
+      var mLink = document.getElementById('modal-link');
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          while (mCover.firstChild) mCover.removeChild(mCover.firstChild);
+          var thumbInner = card.querySelector('.work-thumb-inner');
+          if (thumbInner) {
+            mCover.appendChild(thumbInner.cloneNode(true));
+          }
+          mTitle.textContent = card.dataset.title || '';
+          mCat.textContent = card.dataset.catLabel || '';
+          mDeliv.textContent = card.dataset.deliverables || '';
+          mMetric.textContent = card.dataset.metric || '';
+          mDesc.textContent = card.dataset.desc || '';
+          mLink.href = card.dataset.url || 'https://www.tiktok.com/@vanzasr';
+          modal.classList.add('open');
+        });
+      });
+
+      function closeModal() {
+        modal.classList.remove('open');
+      }
+      document.querySelectorAll('[data-close-modal]').forEach(function (b) {
+        b.addEventListener('click', closeModal);
+      });
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
