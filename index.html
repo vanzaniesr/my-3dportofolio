@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio 3D Interaktif</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, #f5f0ff 0%, #f8fafc 45%, #eef2ff 100%);
+      color: #111827;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Canvas 3D di latar belakang */
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none; /* Agar tombol & teks tetap bisa diklik */
+    }
+
+    /* Navigasi */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 24px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #4b5563;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #111827;
+    }
+
+    /* Konten Hero */
+    .hero {
+      position: relative;
+      z-index: 5;
+      min-height: 100vh;
+      padding: 0 8%;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 520px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #4f46e5;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #4b5563;
+      margin-bottom: 32px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: #111827;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #374151;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid #e5e7eb;
+      color: #111827;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #ffffff;
+    }
+
+    /* Responsif untuk layar HP */
+    @media (max-width: 768px) {
+      .hero {
+        align-items: flex-end;
+        padding-bottom: 64px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+
+  <!-- Import Three.js via CDN (tanpa perlu npm install) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <nav>
+    <div class="logo">namamu.design</div>
+    <ul class="nav-links">
+      <li><a href="#work">Karya</a></li>
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <main class="hero">
+    <div class="hero-content">
+      <span class="badge">Available for freelance</span>
+      <h1>Desain digital dengan sentuhan 3D.</h1>
+      <p>
+        Product designer & creative developer yang membangun pengalaman web
+        interaktif, bersih, dan berkarakter.
+      </p>
+      <div class="cta-group">
+        <a href="#work" class="btn-primary">Lihat Karya</a>
+        <a href="#contact" class="btn-secondary">Hubungi Saya</a>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+    // Aktifkan baris di bawah jika ingin memuat model .glb buatanmu sendiri
+    // import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    // 1. Setup Scene, Camera, dan Renderer
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      100
+    );
+    camera.position.z = 6;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Optimasi layar retina
+    container.appendChild(renderer.domElement);
+
+    // 2. Pencahayaan (Penting agar efek glossy terlihat)
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+    scene.add(ambientLight);
+
+    const mainLight = new THREE.DirectionalLight(0xffffff, 2.5);
+    mainLight.position.set(5, 6, 5);
+    scene.add(mainLight);
+
+    const rimLight = new THREE.PointLight(0xa855f7, 8, 15);
+    rimLight.position.set(-4, -2, 3);
+    scene.add(rimLight);
+
+    const fillLight = new THREE.PointLight(0x38bdf8, 6, 15);
+    fillLight.position.set(4, -3, 2);
+    scene.add(fillLight);
+
+    // 3. Grup Objek 3D (Bisa diganti dengan model .glb)
+    const objectGroup = new THREE.Group();
+    scene.add(objectGroup);
+
+    // Posisi objek: geser ke kanan di desktop, ke atas di HP
+    function updateObjectPosition() {
+      if (window.innerWidth < 768) {
+        objectGroup.position.set(0, 1.1, 0);
+        objectGroup.scale.setScalar(0.75);
+      } else {
+        objectGroup.position.set(1.8, 0, 0);
+        objectGroup.scale.setScalar(1);
+      }
+    }
+    updateObjectPosition();
+
+    // Contoh objek placeholder bergaya glossy (Torus Knot)
+    const geometry = new THREE.TorusKnotGeometry(1.05, 0.34, 180, 32);
+    const material = new THREE.MeshPhysicalMaterial({
+      color: 0x6366f1,
+      roughness: 0.12,
+      metalness: 0.15,
+      clearcoat: 1.0,        // Efek lapisan bening/glossy
+      clearcoatRoughness: 0.08,
+    });
+    const glossyMesh = new THREE.Mesh(geometry, material);
+    objectGroup.add(glossyMesh);
+
+    /*
+    // --- CARA MENGGANTI DENGAN MODEL .GLB MILIKMU ---
+    // Hapus kode glossyMesh di atas, lalu buka komentar di bawah ini:
+    const loader = new GLTFLoader();
+    loader.load('./model-kamu.glb', (gltf) => {
+      const model = gltf.scene;
+      model.scale.setScalar(1.2); // Sesuaikan ukuran model
+      objectGroup.add(model);
+    });
+    */
+
+    // 4. Pelacakan Kursor (Mouse Tracking)
+    const mouse = { x: 0, y: 0 };
+    const targetRotation = { x: 0, y: 0 };
+
+    window.addEventListener('mousemove', (event) => {
+      // Ubah koordinat kursor menjadi rentang -1 sampai +1
+      mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+    });
+
+    // 5. Loop Animasi
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsedTime = clock.getElapsedTime();
+
+      // Target rotasi berdasarkan posisi kursor
+      targetRotation.y = mouse.x * 0.7;
+      targetRotation.x = -mouse.y * 0.5;
+
+      // Gerakan halus (Lerp / Damping) agar tidak kaku
+      objectGroup.rotation.y += (targetRotation.y - objectGroup.rotation.y) * 0.06;
+      objectGroup.rotation.x += (targetRotation.x - objectGroup.rotation.x) * 0.06;
+
+      // Animasi mengambang (floating) pelan
+      glossyMesh.position.y = Math.sin(elapsedTime * 1.5) * 0.12;
+      glossyMesh.rotation.z = elapsedTime * 0.15;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // 6. Responsif saat ukuran jendela berubah
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      updateObjectPosition();
+    });
+  </script>
+</body>
+</html>
