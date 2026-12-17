@@ -206,7 +206,13 @@
       color: #111622;
       background: rgba(139, 173, 232, 0.14);
     }
-
+.nav-btn { text-decoration: none; }
+.nav-btn.active {
+  background: #eef3fb;
+  color: #111622;
+  box-shadow: inset 0 0 0 1px rgba(154, 180, 224, 0.35);
+}
+.btn-contact { text-decoration: none; }
     .nav-btn sup {
       font-size: 0.58rem;
       font-weight: 600;
@@ -1047,40 +1053,39 @@
   <!-- Antarmuka Desktop Utama -->
   <div id="desktop-shell">
     <!-- TOP BAR -->
-    <header class="topbar">
-      <div class="nav-cluster">
-        <nav class="nav-main" aria-label="Navigasi utama">
-          <button type="button" class="brand-mark" id="btn-home-logo" title="Kembali ke Desktop">
-            vz.sr
-          </button>
-          <ul class="nav-links">
-            <li><button type="button" class="nav-btn" data-action="home"><sup>1</sup>Home</button></li>
-            <li><button type="button" class="nav-btn" data-open="about"><sup>2</sup>About</button></li>
-            <li><button type="button" class="nav-btn" data-open="win-works"><sup>3</sup>Works</button></li>
-            <li><button type="button" class="nav-btn" data-open="win-contact"><sup>4</sup>Contacts</button></li>
-          </ul>
-        </nav>
-      </div>
+   <header class="topbar">
+  <div class="nav-cluster">
+    <nav class="nav-main" aria-label="Navigasi utama">
+      <a href="index.html" class="brand-mark" id="btn-home-logo" title="Kembali ke Desktop">
+        vz.sr
+      </a>
+      <ul class="nav-links">
+        <li><button type="button" class="nav-btn active" data-action="home"><sup>1</sup>Home</button></li>
+        <li><a href="about.html" class="nav-btn"><sup>2</sup>About</a></li>
+        <li><a href="works.html" class="nav-btn"><sup>3</sup>Works</a></li>
+        <li><a href="contacts.html" class="nav-btn"><sup>4</sup>Contacts</a></li>
+      </ul>
+    </nav>
+  </div>
 
-      <div class="nav-cluster">
-        <div class="pill-box pill-clock" id="live-clock" aria-label="Waktu saat ini di Bandung">
-          Thu 17 Dec, 17:04
-        </div>
-        <div class="pill-box pill-status">
-          <span class="status-dot"></span>
-          Open to collab &amp; roles
-        </div>
-        <button type="button" class="btn-contact" data-open="win-contact">
-          Contact Me
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-            <polyline points="15 3 21 3 21 9"/>
-            <line x1="10" y1="14" x2="21" y2="3"/>
-          </svg>
-        </button>
-      </div>
-    </header>
-
+  <div class="nav-cluster">
+    <div class="pill-box pill-clock" id="live-clock" aria-label="Waktu saat ini di Bandung">
+      Thu 17 Dec, 17:43
+    </div>
+    <div class="pill-box pill-status">
+      <span class="status-dot"></span>
+      Open to collab &amp; roles
+    </div>
+    <a href="contacts.html" class="btn-contact">
+      Contact Me
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <polyline points="15 3 21 3 21 9"/>
+        <line x1="10" y1="14" x2="21" y2="3"/>
+      </svg>
+    </a>
+  </div>
+</header>
     <!-- TENGAH: BUBBLE + AVATAR 3D + TYPEWRITER -->
     <main class="stage">
       <div class="avatar-stack">
