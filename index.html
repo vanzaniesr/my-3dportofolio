@@ -20,7 +20,6 @@
     :root {
       --ink: #171c26;
       --muted: #607291;
-      --soft-ink: #7285a3;
       --ui-bg: rgba(255, 255, 255, 0.9);
       --ui-border: rgba(255, 255, 255, 0.96);
       --ui-shadow: 0 8px 24px rgba(48, 79, 138, 0.08), 0 1px 2px rgba(48, 79, 138, 0.05);
@@ -40,12 +39,12 @@
     body {
       font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink);
-      overflow-x: hidden;
+      overflow-x: clip; /* clip agar position: sticky tetap berjalan */
       -webkit-font-smoothing: antialiased;
       background: #dbe8fa;
     }
 
-    /* ============ SKY CLOUD WALLPAPER (SAMA DENGAN HOME) ============ */
+    /* ============ SKY CLOUD WALLPAPER ============ */
     .wallpaper {
       position: fixed;
       inset: 0;
@@ -96,7 +95,7 @@
       to { transform: translateX(22px) translateY(8px); }
     }
 
-    /* ============ TOP FLOATING NAV BAR (FIXED) ============ */
+    /* ============ TOP FLOATING NAV BAR ============ */
     .topbar {
       position: fixed;
       top: 0;
@@ -149,11 +148,7 @@
       line-height: 1;
       transition: border-color 0.2s;
     }
-
-    .brand-mark:hover {
-      border-color: var(--accent-blue);
-    }
-
+    .brand-mark:hover { border-color: var(--accent-blue); }
     .brand-mark::before,
     .brand-mark::after {
       content: '';
@@ -190,19 +185,12 @@
       text-decoration: none;
       transition: color 0.18s, background 0.18s, box-shadow 0.18s;
     }
-
-    .nav-btn:hover {
-      color: #111622;
-      background: rgba(139, 173, 232, 0.16);
-    }
-
-    /* Penanda menu aktif seperti "2 About" di referensi */
+    .nav-btn:hover { color: #111622; background: rgba(139, 173, 232, 0.16); }
     .nav-btn.active {
       background: #eef3fb;
       color: #111622;
       box-shadow: inset 0 0 0 1px rgba(154, 180, 224, 0.35);
     }
-
     .nav-btn sup {
       font-size: 0.58rem;
       font-weight: 600;
@@ -255,13 +243,9 @@
       white-space: nowrap;
       transition: transform 0.18s, background 0.18s;
     }
+    .btn-contact:hover { background: #2b303a; transform: translateY(-1px); }
 
-    .btn-contact:hover {
-      background: #2b303a;
-      transform: translateY(-1px);
-    }
-
-    /* ============ AVATAR 3D FIXED DI TENGAH (BERGERAK HALUS SAAT SCROLL) ============ */
+    /* ============ AVATAR 3D FIXED DI TENGAH ============ */
     #avatar-layer {
       position: fixed;
       top: 50%;
@@ -270,10 +254,10 @@
       height: 220px;
       margin-left: -120px;
       margin-top: -110px;
-      z-index: 15;
+      z-index: 20; /* Di depan bar putih & ikon agar ikon slide keluar dari belakang avatar */
       pointer-events: none;
       will-change: transform, opacity;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.25s ease;
     }
 
     #avatar-layer canvas {
@@ -312,7 +296,6 @@
       color: #6c7f9e;
       letter-spacing: -0.01em;
       text-align: center;
-      margin-bottom: 32px;
     }
 
     /* --- SECTION 1: HERO INTRO --- */
@@ -330,6 +313,7 @@
       flex-direction: column;
       align-items: center;
       gap: 20px;
+      will-change: transform, opacity;
     }
 
     .intro-text {
@@ -358,36 +342,34 @@
       box-shadow: 0 8px 20px rgba(24, 26, 31, 0.16);
       transition: transform 0.18s, background 0.18s;
     }
-
-    .scroll-pill:hover {
-      background: #2c313d;
-      transform: translateY(2px);
-    }
-
-    .scroll-pill span.arrow {
+    .scroll-pill:hover { background: #2c313d; transform: translateY(2px); }
+    .scroll-pill .arrow {
       display: inline-block;
       animation: arrowBounce 1.8s ease-in-out infinite;
     }
-
     @keyframes arrowBounce {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(3px); }
     }
 
-    /* --- SECTION 2: MY EXPERIENCE (STAGGERED KIRI-KANAN) --- */
+    /* --- SECTION 2: MY EXPERIENCE (BERGESER KIRI & KANAN SAAT SCROLL) --- */
     #experience {
-      min-height: 145vh;
+      min-height: 155vh;
       justify-content: flex-start;
       padding-top: 108px;
-      padding-bottom: 120px;
+      padding-bottom: 130px;
+      overflow-x: clip;
+    }
+
+    #experience .section-eyebrow {
+      margin-bottom: 44px;
     }
 
     .exp-stage {
       width: min(980px, 100%);
       display: flex;
       flex-direction: column;
-      gap: 44px;
-      margin-top: 12px;
+      gap: 56px;
     }
 
     .exp-row {
@@ -399,15 +381,10 @@
 
     .exp-item {
       max-width: 340px;
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .exp-item.visible {
+      will-change: transform, opacity;
+      /* Default terlihat jika JS mati; script akan mengatur efek bergeser */
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
     }
 
     .exp-item.left {
@@ -415,23 +392,19 @@
       justify-self: end;
       text-align: center;
     }
-
     .exp-item.left.far {
       justify-self: start;
       margin-left: 6%;
     }
-
     .exp-item.right {
       grid-column: 3;
       justify-self: start;
       text-align: center;
     }
-
     .exp-item.right.far {
       justify-self: end;
       margin-right: 4%;
     }
-
     .exp-item.center-right {
       grid-column: 2 / 4;
       justify-self: start;
@@ -446,63 +419,87 @@
       letter-spacing: -0.015em;
       line-height: 1.3;
     }
-
     .exp-org {
       margin-top: 4px;
       font-size: 0.88rem;
       font-weight: 500;
       color: #6a7d9d;
     }
+    .exp-org .at { color: #889ab8; margin-right: 3px; }
 
-    .exp-org .at {
-      color: #889ab8;
-      margin-right: 3px;
+    /* --- SECTION 3: MY SKILLS (STICKY + IKON SLIDE KELUAR DARI BELAKANG AVATAR) --- */
+    #skills {
+      min-height: 165vh;
+      padding: 0;
+      justify-content: flex-start;
     }
 
-    /* --- SECTION 3: MY SKILLS (BAR PUTIH DI BELAKANG AVATAR) --- */
-    #skills {
-      min-height: 105vh;
+    .skills-sticky {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
+      overflow: visible;
+      padding: 0 16px;
     }
 
     .skills-eyebrow {
-      margin-bottom: 138px; /* Memberi ruang di atas avatar yang berada tepat di tengah */
+      position: absolute;
+      top: clamp(92px, 19vh, 170px);
+      left: 0;
+      right: 0;
+      text-align: center;
+      will-change: transform, opacity;
     }
 
+    /* Bar putih tepat di tengah layar (50vh) sejajar avatar */
     .skills-bar {
       position: relative;
-      z-index: 8; /* Di bawah #avatar-layer (z-index: 15) persis seperti referensi */
-      width: min(740px, 94vw);
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.98);
-      border-radius: 14px;
-      box-shadow: 0 18px 45px rgba(58, 88, 145, 0.12), 0 2px 6px rgba(58, 88, 145, 0.05);
-      padding: 15px 22px;
+      width: min(760px, 94vw);
+      padding: 16px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      opacity: 0;
-      transform: translateY(20px) scale(0.98);
-      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 8;
     }
 
-    .skills-bar.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+    /* Latar bar putih terpisah agar scaleX tidak menggepengkan ikon */
+    .skills-bar-bg {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 18px 45px rgba(58, 88, 145, 0.12), 0 2px 6px rgba(58, 88, 145, 0.05);
+      transform-origin: center center;
+      will-change: transform, opacity;
+      z-index: 0;
     }
 
     .skill-group {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       gap: 13px;
     }
 
     .skills-avatar-gap {
-      width: 190px;
+      width: 196px;
       flex-shrink: 0;
+    }
+
+    /* Wrapper untuk animasi slide scroll (terpisah dari hover tile!) */
+    .skill-slot {
+      will-change: transform, opacity;
     }
 
     .skill-tile {
@@ -519,11 +516,10 @@
     }
 
     .skill-tile:hover {
-      transform: translateY(-4px) scale(1.06);
+      transform: translateY(-4px) scale(1.07);
       box-shadow: 0 10px 20px rgba(20, 30, 55, 0.18);
     }
 
-    /* Tooltip nama tool saat hover */
     .skill-tile::after {
       content: attr(data-name);
       position: absolute;
@@ -541,13 +537,11 @@
       pointer-events: none;
       transition: opacity 0.18s, transform 0.18s;
     }
-
     .skill-tile:hover::after {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Warna tile tools sesuai karakter masing-masing */
     .sk-capcut   { background: #0f1014; color: #fff; }
     .sk-canva    { background: linear-gradient(135deg, #00c4cc, #7d2ae8); color: #fff; }
     .sk-lr       { background: #001e36; color: #31a8ff; }
@@ -558,8 +552,8 @@
 
     /* --- SECTION 4: RESUME PDF --- */
     #resume {
-      min-height: 100vh;
-      min-height: 100dvh;
+      min-height: 105vh;
+      min-height: 105dvh;
       justify-content: flex-end;
       padding-bottom: clamp(120px, 23vh, 210px);
     }
@@ -569,14 +563,7 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .resume-cta.visible {
-      opacity: 1;
-      transform: translateY(0);
+      will-change: transform, opacity;
     }
 
     .pdf-card-btn {
@@ -591,10 +578,7 @@
       text-decoration: none;
       transition: transform 0.22s ease;
     }
-
-    .pdf-card-btn:hover {
-      transform: translateY(-5px);
-    }
+    .pdf-card-btn:hover { transform: translateY(-5px); }
 
     .pdf-icon {
       width: 60px;
@@ -611,13 +595,12 @@
       text-decoration-color: rgba(75, 93, 123, 0.55);
       transition: color 0.18s;
     }
-
     .pdf-card-btn:hover .resume-link-text {
       color: #161b25;
       text-decoration-color: #161b25;
     }
 
-    /* ============ BOTTOM BAR (FIXED) ============ */
+    /* ============ BOTTOM BAR ============ */
     .bottombar {
       position: fixed;
       bottom: 0;
@@ -631,10 +614,7 @@
       gap: 16px;
       pointer-events: none;
     }
-
-    .bottombar > * {
-      pointer-events: auto;
-    }
+    .bottombar > * { pointer-events: auto; }
 
     .copyright {
       font-size: 0.72rem;
@@ -649,7 +629,6 @@
       flex-wrap: wrap;
       justify-content: flex-end;
     }
-
     .footer-links a,
     .footer-links button {
       background: none;
@@ -663,7 +642,6 @@
       transition: color 0.18s;
       padding: 2px 0;
     }
-
     .footer-links a:hover,
     .footer-links button:hover {
       color: #0e1726;
@@ -683,10 +661,7 @@
       justify-content: center;
       padding: 16px;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .window-modal {
       width: min(460px, 94vw);
@@ -697,7 +672,6 @@
       overflow: hidden;
       animation: winPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     @keyframes winPop {
       from { opacity: 0; transform: scale(0.95) translateY(8px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
@@ -711,11 +685,7 @@
       align-items: center;
       justify-content: space-between;
     }
-
-    .window-dots {
-      display: flex;
-      gap: 7px;
-    }
+    .window-dots { display: flex; gap: 7px; }
     .dot-btn {
       width: 12px;
       height: 12px;
@@ -726,13 +696,7 @@
     .dot-red { background: #ff5f57; }
     .dot-yellow { background: #febc2e; }
     .dot-green { background: #28c840; }
-
-    .window-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #2f3b50;
-    }
-
+    .window-title { font-size: 0.8rem; font-weight: 700; color: #2f3b50; }
     .window-close-text {
       background: none;
       border: none;
@@ -741,24 +705,17 @@
       color: #64748b;
       cursor: pointer;
     }
-
-    .window-body {
-      padding: 22px;
-      text-align: center;
-    }
-
+    .window-body { padding: 22px; text-align: center; }
     .window-body h3 {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1.25rem;
       margin-bottom: 6px;
     }
-
     .window-body p {
       font-size: 0.85rem;
       color: var(--muted);
       margin-bottom: 16px;
     }
-
     .email-pill {
       display: inline-block;
       background: #f1f6fe;
@@ -771,14 +728,12 @@
       margin-bottom: 16px;
       word-break: break-all;
     }
-
     .modal-actions {
       display: flex;
       gap: 10px;
       justify-content: center;
       flex-wrap: wrap;
     }
-
     .btn-dark,
     .btn-light {
       padding: 10px 16px;
@@ -790,16 +745,13 @@
       text-decoration: none;
       border: 1px solid transparent;
     }
-
     .btn-dark { background: #181a1f; color: #fff; }
     .btn-light { background: #eef4fd; color: #213454; border-color: #d2e0f6; }
 
     /* ============ RESPONSIVE ============ */
     @media (max-width: 920px) {
       .pill-clock { display: none; }
-      .exp-row {
-        grid-template-columns: 1fr 180px 1fr;
-      }
+      .exp-row { grid-template-columns: 1fr 180px 1fr; }
       .skills-avatar-gap { width: 150px; }
       .skill-tile { width: 42px; height: 42px; }
       .skill-group { gap: 9px; }
@@ -823,18 +775,13 @@
         padding-top: 100px;
         padding-bottom: 90px;
       }
-
-      .exp-stage {
-        gap: 22px;
-      }
-
+      .exp-stage { gap: 22px; }
       .exp-row {
         display: flex;
         flex-direction: column;
         gap: 18px;
         min-height: auto;
       }
-
       .exp-item,
       .exp-item.left,
       .exp-item.left.far,
@@ -844,27 +791,21 @@
         max-width: 100%;
         width: 100%;
         margin: 0;
-        background: rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.74);
         backdrop-filter: blur(12px);
         border: 1px solid rgba(255, 255, 255, 0.9);
         padding: 16px;
         border-radius: 14px;
       }
 
-      .skills-eyebrow {
-        margin-bottom: 24px;
-      }
-
+      #skills { min-height: 135vh; }
+      .skills-eyebrow { top: 14vh; }
       .skills-bar {
         flex-direction: column;
         padding: 20px;
         gap: 12px;
       }
-
-      .skills-avatar-gap {
-        display: none;
-      }
-
+      .skills-avatar-gap { display: none; }
       .skill-group {
         flex-wrap: wrap;
         justify-content: center;
@@ -876,33 +817,19 @@
         text-align: center;
         padding: 16px 16px 26px;
       }
-
       .footer-links {
         justify-content: center;
         gap: 14px;
       }
     }
 
-    /* ============ CETAK PDF CV BERSIH ============ */
-    #print-cv-sheet {
-      display: none;
-    }
-
+    /* ============ CETAK PDF CV ============ */
+    #print-cv-sheet { display: none; }
     @media print {
-      .wallpaper,
-      .topbar,
-      #avatar-layer,
-      main,
-      .bottombar,
-      .modal-backdrop {
+      .wallpaper, .topbar, #avatar-layer, main, .bottombar, .modal-backdrop {
         display: none !important;
       }
-
-      html, body {
-        background: #fff !important;
-        color: #111827 !important;
-      }
-
+      html, body { background: #fff !important; color: #111827 !important; }
       #print-cv-sheet {
         display: block !important;
         max-width: 780px;
@@ -912,7 +839,6 @@
         line-height: 1.5;
         font-size: 10.5pt;
       }
-
       #print-cv-sheet h1 { font-size: 20pt; margin-bottom: 2px; }
       #print-cv-sheet .print-sub {
         color: #475569;
@@ -967,7 +893,7 @@
     </div>
 
     <div class="nav-cluster">
-      <div class="pill-box pill-clock" id="live-clock">Thu 17 Dec, 17:14</div>
+      <div class="pill-box pill-clock" id="live-clock">Thu 17 Dec, 17:30</div>
       <div class="pill-box pill-status">
         <span class="status-dot"></span>
         Open to collab &amp; roles
@@ -983,20 +909,14 @@
     </div>
   </header>
 
-  <!-- Avatar 3D fixed di tengah layar yang berpindah lembut mengikuti scroll -->
-  <div id="avatar-layer" aria-hidden="true">
-    <!--
-      CARA GANTI KE GAMBAR 3D .PNG SENDIRI:
-      Hapus tag <script> Three.js paling bawah, lalu uncomment baris ini:
-      <img src="./avatar.png" alt="Avatar Vanzanie" class="avatar-img-custom" />
-    -->
-  </div>
+  <!-- Avatar 3D di tengah layar (di atas bar & ikon) -->
+  <div id="avatar-layer" aria-hidden="true"></div>
 
   <!-- ============ 4 BAGIAN SCROLL ============ -->
   <main>
     <!-- 1. INTRO HERO -->
     <section class="scene" id="intro">
-      <div class="intro-block">
+      <div class="intro-block" id="intro-block">
         <h1 class="intro-text">
           Hello, my name is Vanzanie. I&rsquo;m a Content Creator (@vanzasr)
           based in Bandung, ID. I have a passion for creating relatable personal
@@ -1008,49 +928,49 @@
       </div>
     </section>
 
-    <!-- 2. MY EXPERIENCE (SEJAJAR KIRI-KANAN MENGITARI AVATAR) -->
+    <!-- 2. MY EXPERIENCE (TEKS MELUNCUR MASUK DARI KIRI & KANAN) -->
     <section class="scene" id="experience">
       <h2 class="section-eyebrow">My experience</h2>
 
       <div class="exp-stage">
         <div class="exp-row">
-          <div class="exp-item left">
+          <div class="exp-item left" data-dir="left">
             <div class="exp-role">Content Creator (2024 ~)</div>
             <div class="exp-org"><span class="at">@</span>vanzasr (1.500+ followers)</div>
           </div>
           <div aria-hidden="true"></div>
-          <div class="exp-item right">
+          <div class="exp-item right" data-dir="right">
             <div class="exp-role">Brand Collaboration Creator ([Tahun])</div>
             <div class="exp-org"><span class="at">@</span>[Nama Brand Collab #1]</div>
           </div>
         </div>
 
         <div class="exp-row">
-          <div class="exp-item left far">
+          <div class="exp-item left far" data-dir="left">
             <div class="exp-role">Daily Vlog &amp; Storytelling ([Tahun])</div>
             <div class="exp-org"><span class="at">@</span>TikTok &amp; Instagram Reels</div>
           </div>
           <div aria-hidden="true"></div>
-          <div class="exp-item right far">
+          <div class="exp-item right far" data-dir="right">
             <div class="exp-role">Beauty &amp; Fashion Review ([Tahun])</div>
             <div class="exp-org"><span class="at">@</span>[Nama Brand Collab #2]</div>
           </div>
         </div>
 
         <div class="exp-row">
-          <div class="exp-item left">
+          <div class="exp-item left" data-dir="left">
             <div class="exp-role">Tech, Review &amp; Edukasi ([Tahun])</div>
             <div class="exp-org"><span class="at">@</span>[Proyek / Brand #3]</div>
           </div>
           <div aria-hidden="true"></div>
-          <div class="exp-item right">
+          <div class="exp-item right" data-dir="right">
             <div class="exp-role">Short-Form Video Editor ([Tahun])</div>
             <div class="exp-org"><span class="at">@</span>[Freelance / Proyek]</div>
           </div>
         </div>
 
         <div class="exp-row">
-          <div class="exp-item center-right">
+          <div class="exp-item center-right" data-dir="right">
             <div class="exp-role">[Pengalaman / Pendidikan] ([Tahun Masuk - Lulus])</div>
             <div class="exp-org"><span class="at">@</span>[Nama Kampus / Organisasi]</div>
           </div>
@@ -1058,68 +978,82 @@
       </div>
     </section>
 
-    <!-- 3. MY SKILLS (BAR PUTIH DENGAN AVATAR DI TENGAH) -->
+    <!-- 3. MY SKILLS (STICKY — BAR MELEBAR & IKON SLIDE KELUAR DARI BELAKANG AVATAR) -->
     <section class="scene" id="skills">
-      <h2 class="section-eyebrow skills-eyebrow">My skills</h2>
+      <div class="skills-sticky">
+        <h2 class="section-eyebrow skills-eyebrow" id="skills-eyebrow">My skills</h2>
 
-      <div class="skills-bar" id="skills-bar">
-        <!-- 3 ikon sisi kiri -->
-        <div class="skill-group">
-          <div class="skill-tile sk-capcut" data-name="CapCut">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 7l16 10M4 17L20 7"/>
-              <path d="M18 4l2 1M4 19l2 1"/>
-            </svg>
-          </div>
-          <div class="skill-tile sk-canva" data-name="Canva">
-            <span style="font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 1.25rem;">C</span>
-          </div>
-          <div class="skill-tile sk-lr" data-name="Lightroom">
-            <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.04em;">Lr</span>
-          </div>
-        </div>
+        <div class="skills-bar" id="skills-bar">
+          <!-- Latar putih terpisah agar scaleX tidak merusak bentuk ikon -->
+          <div class="skills-bar-bg" id="skills-bar-bg" aria-hidden="true"></div>
 
-        <!-- Ruang kosong tengah agar avatar 3D duduk rapi di depan bar -->
-        <div class="skills-avatar-gap" aria-hidden="true"></div>
+          <!-- 3 ikon sisi kiri (bergeser dari belakang avatar ke kiri) -->
+          <div class="skill-group">
+            <div class="skill-slot" data-slide="230" data-delay="0.22">
+              <div class="skill-tile sk-capcut" data-name="CapCut">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 7l16 10M4 17L20 7"/>
+                  <path d="M18 4l2 1M4 19l2 1"/>
+                </svg>
+              </div>
+            </div>
+            <div class="skill-slot" data-slide="170" data-delay="0.12">
+              <div class="skill-tile sk-canva" data-name="Canva">
+                <span style="font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 1.25rem;">C</span>
+              </div>
+            </div>
+            <div class="skill-slot" data-slide="110" data-delay="0.0">
+              <div class="skill-tile sk-lr" data-name="Lightroom">
+                <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.04em;">Lr</span>
+              </div>
+            </div>
+          </div>
 
-        <!-- 4 ikon sisi kanan -->
-        <div class="skill-group">
-          <div class="skill-tile sk-tiktok" data-name="TikTok">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-            </svg>
-          </div>
-          <div class="skill-tile sk-ig" data-name="Instagram">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5"/>
-              <circle cx="12" cy="12" r="4"/>
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-            </svg>
-          </div>
-          <div class="skill-tile sk-notion" data-name="Notion">
-            <span style="font-family: Georgia, serif; font-weight: 700; font-size: 1.25rem;">N</span>
-          </div>
-          <div class="skill-tile sk-figma" data-name="Figma">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/>
-              <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/>
-              <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/>
-              <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/>
-              <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/>
-            </svg>
+          <!-- Ruang kosong tengah tepat di belakang avatar -->
+          <div class="skills-avatar-gap" aria-hidden="true"></div>
+
+          <!-- 4 ikon sisi kanan (bergeser dari belakang avatar ke kanan) -->
+          <div class="skill-group">
+            <div class="skill-slot" data-slide="-110" data-delay="0.0">
+              <div class="skill-tile sk-tiktok" data-name="TikTok">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="skill-slot" data-slide="-170" data-delay="0.08">
+              <div class="skill-tile sk-ig" data-name="Instagram">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+              </div>
+            </div>
+            <div class="skill-slot" data-slide="-230" data-delay="0.16">
+              <div class="skill-tile sk-notion" data-name="Notion">
+                <span style="font-family: Georgia, serif; font-weight: 700; font-size: 1.25rem;">N</span>
+              </div>
+            </div>
+            <div class="skill-slot" data-slide="-285" data-delay="0.24">
+              <div class="skill-tile sk-figma" data-name="Figma">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/>
+                  <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/>
+                  <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/>
+                  <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/>
+                  <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/>
+                </svg>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. RESUME PDF (AVATAR NAIK KE ATAS, IKON PDF DI TENGAH) -->
+    <!-- 4. RESUME PDF -->
     <section class="scene" id="resume">
       <div class="resume-cta" id="resume-cta">
-        <!--
-          Jika sudah upload file PDF CV asli ke GitHub (misal: Vanzanie-Resume.pdf),
-          ganti <button> ini dengan:
-          <a href="./Vanzanie-Resume.pdf" target="_blank" rel="noopener noreferrer" class="pdf-card-btn">
-        -->
         <button type="button" class="pdf-card-btn" id="btn-view-resume">
           <svg class="pdf-icon" viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M8 4C5.79 4 4 5.79 4 8V72C4 74.21 5.79 76 8 76H56C58.21 76 60 74.21 60 72V22L42 4H8Z" fill="#5A9CF8"/>
@@ -1144,7 +1078,7 @@
     </div>
   </footer>
 
-  <!-- Modal Kontak sederhana agar tombol Contact Me langsung berfungsi -->
+  <!-- Modal Kontak -->
   <div class="modal-backdrop" id="contact-modal" role="dialog" aria-modal="true" aria-label="Kontak Vanzanie">
     <div class="window-modal">
       <div class="window-header">
@@ -1168,20 +1102,18 @@
     </div>
   </div>
 
-  <!-- Versi bersih CV untuk dicetak / disimpan sebagai PDF -->
+  <!-- Versi bersih CV untuk dicetak PDF -->
   <article id="print-cv-sheet">
     <h1>Vanzanie Salsa Riffansa</h1>
     <div class="print-sub">
       Content Creator (@vanzasr) &bull; Bandung, Indonesia &bull; riffansa13@gmail.com &bull; TikTok &amp; Instagram: @vanzasr
     </div>
-
     <h2>Profil Singkat</h2>
     <p>
       Content creator dengan fokus pada video pendek (TikTok &amp; Instagram Reels) seputar
       lifestyle, daily vlog, storytelling, beauty &amp; fashion, serta tech, review &amp; edukasi.
       Berpengalaman memproduksi konten organik pribadi (1.500+ followers) maupun kolaborasi brand.
     </p>
-
     <h2>Pengalaman</h2>
     <div class="print-item">
       <strong>Content Creator Independen (@vanzasr)</strong>
@@ -1199,101 +1131,189 @@
       <div class="print-meta">[Tahun] &bull; [Nama Kampus / Organisasi]</div>
       [Isi pencapaian singkat jika diperlukan.]
     </div>
-
     <h2>Keahlian &amp; Tools</h2>
-    <p>Content Ideation, Storytelling, Scriptwriting, Video Shooting, Short-Form Editing, Product Review. Tools: CapCut, Canva, Lightroom, TikTok, Instagram, Notion, Figma (sesuaikan sesuai yang kamu pakai).</p>
+    <p>Content Ideation, Storytelling, Scriptwriting, Video Shooting, Short-Form Editing, Product Review. Tools: CapCut, Canva, Lightroom, TikTok, Instagram, Notion, Figma.</p>
   </article>
 
-  <!-- ============ INTERAKSI SCROLL, JAM & MODAL ============ -->
-  <script type="module">
-    // 1. Live Clock Bandung (WIB)
-    const clockEl = document.getElementById('live-clock');
-    function updateClock() {
-      const now = new Date();
-      const dayPart = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Jakarta',
-        weekday: 'short',
-        day: '2-digit',
-        month: 'short',
-      }).format(now).replace(',', '');
-      const timePart = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Jakarta',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      }).format(now);
-      clockEl.textContent = `${dayPart}, ${timePart}`;
-    }
-    updateClock();
-    setInterval(updateClock, 10000);
+  <!-- ============ SCRIPT BIASA (JALAN DI VERCEL MAUPUN FILE:// LOKAL) ============ -->
+  <script>
+    (function () {
+      const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-    // 2. Tombol Scroll ↓
-    document.getElementById('btn-scroll-down').addEventListener('click', () => {
-      document.getElementById('experience').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    // 3. Reveal animasi saat elemen masuk layar
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.18, rootMargin: '0px 0px -40px 0px' }
-    );
-    document.querySelectorAll('.exp-item, #skills-bar, #resume-cta').forEach((el) => {
-      observer.observe(el);
-    });
-
-    // 4. Tombol Resume / PDF
-    const printResume = () => window.print();
-    document.getElementById('btn-view-resume').addEventListener('click', printResume);
-    document.getElementById('btn-footer-resume').addEventListener('click', printResume);
-
-    // 5. Modal Kontak
-    const contactModal = document.getElementById('contact-modal');
-    document.querySelectorAll('[data-open-contact]').forEach((btn) => {
-      btn.addEventListener('click', () => contactModal.classList.add('open'));
-    });
-    document.querySelectorAll('[data-close-contact]').forEach((btn) => {
-      btn.addEventListener('click', () => contactModal.classList.remove('open'));
-    });
-    contactModal.addEventListener('click', (e) => {
-      if (e.target === contactModal) contactModal.classList.remove('open');
-    });
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') contactModal.classList.remove('open');
-    });
-
-    const copyBtn = document.getElementById('btn-copy-email');
-    copyBtn.addEventListener('click', async () => {
-      const email = document.getElementById('email-value').textContent.trim();
-      try {
-        await navigator.clipboard.writeText(email);
-        copyBtn.textContent = 'Tersalin!';
-        setTimeout(() => (copyBtn.textContent = 'Salin Email'), 2000);
-      } catch {
-        window.prompt('Salin email secara manual:', email);
+      // 1. Live Clock Bandung (WIB)
+      const clockEl = document.getElementById('live-clock');
+      function updateClock() {
+        const now = new Date();
+        const dayPart = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          weekday: 'short',
+          day: '2-digit',
+          month: 'short',
+        }).format(now).replace(',', '');
+        const timePart = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).format(now);
+        clockEl.textContent = dayPart + ', ' + timePart;
       }
-    });
+      updateClock();
+      setInterval(updateClock, 10000);
+
+      // 2. Tombol Scroll ↓
+      const secExp = document.getElementById('experience');
+      const secSkills = document.getElementById('skills');
+      const secResume = document.getElementById('resume');
+      const introBlock = document.getElementById('intro-block');
+      const expItems = Array.from(document.querySelectorAll('.exp-item'));
+      const skillsBarBg = document.getElementById('skills-bar-bg');
+      const skillsEyebrow = document.getElementById('skills-eyebrow');
+      const skillSlots = Array.from(document.querySelectorAll('.skill-slot'));
+      const resumeCta = document.getElementById('resume-cta');
+
+      document.getElementById('btn-scroll-down').addEventListener('click', function () {
+        secExp.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // 3. Animasi Scroll Berbasis Posisi (Bergeser Kiri/Kanan + Ikon Keluar dari Avatar)
+      function updateScrollMotion() {
+        const vh = window.innerHeight || 800;
+        const sy = window.scrollY || window.pageYOffset || 0;
+        const isMobile = window.innerWidth <= 720;
+
+        // A. Intro text naik & memudar perlahan saat mulai scroll
+        const introP = clamp(sy / (vh * 0.52), 0, 1);
+        introBlock.style.opacity = String(1 - introP);
+        introBlock.style.transform = 'translate3d(0, ' + (-introP * 42).toFixed(1) + 'px, 0)';
+
+        // B. Experience items meluncur masuk dari kiri & kanan saat scroll
+        const slideDist = isMobile ? 38 : 115;
+        for (let i = 0; i < expItems.length; i++) {
+          const el = expItems[i];
+          const rect = el.getBoundingClientRect();
+          const dir = el.dataset.dir === 'right' ? 1 : -1;
+
+          // 0 saat baru muncul di tepi bawah layar, 1 saat berada di area tengah baca
+          const raw = clamp((vh * 0.96 - rect.top) / (vh * 0.42), 0, 1);
+          const eased = easeOutCubic(raw);
+
+          // Efek menggeser halus saat teks melewati bagian atas layar
+          const exitRaw = clamp((vh * 0.14 - rect.bottom) / (vh * 0.25), 0, 1);
+          const x = dir * (slideDist * (1 - eased) + exitRaw * 22);
+          const y = 26 * (1 - eased) - exitRaw * 16;
+          const opacity = clamp(eased * 1.15, 0, 1) * (1 - exitRaw * 0.7);
+
+          el.style.opacity = opacity.toFixed(3);
+          el.style.transform = 'translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0)';
+        }
+
+        // C. Skills bar melebar & 7 ikon bergeser keluar dari belakang avatar
+        const skillsTop = secSkills.offsetTop;
+        const stickyTravel = Math.max(secSkills.offsetHeight - vh, vh * 0.5);
+        const start = skillsTop - vh * 0.28;
+        const end = skillsTop + stickyTravel * 0.78;
+        const sp = clamp((sy - start) / Math.max(end - start, 1), 0, 1);
+        const barEase = easeOutCubic(sp);
+
+        skillsEyebrow.style.opacity = clamp((sp - 0.05) / 0.35, 0, 1).toFixed(3);
+        skillsEyebrow.style.transform = 'translate3d(0, ' + ((1 - barEase) * 20).toFixed(1) + 'px, 0)';
+
+        if (isMobile) {
+          skillsBarBg.style.opacity = clamp(sp * 1.5, 0, 1).toFixed(3);
+          skillsBarBg.style.transform = 'scale(' + lerp(0.88, 1, barEase).toFixed(3) + ')';
+        } else {
+          skillsBarBg.style.opacity = clamp(sp * 1.8, 0.15, 1).toFixed(3);
+          skillsBarBg.style.transform = 'scaleX(' + lerp(0.24, 1, barEase).toFixed(3) + ')';
+        }
+
+        for (let i = 0; i < skillSlots.length; i++) {
+          const slot = skillSlots[i];
+          const delay = parseFloat(slot.dataset.delay || '0');
+          const offset = parseFloat(slot.dataset.slide || '0');
+          const tileP = clamp((sp - delay) / Math.max(1 - delay, 0.1), 0, 1);
+          const tileEase = easeOutCubic(tileP);
+
+          if (isMobile) {
+            const ty = (1 - tileEase) * 20;
+            slot.style.opacity = tileEase.toFixed(3);
+            slot.style.transform = 'translate3d(0, ' + ty.toFixed(1) + 'px, 0) scale(' + lerp(0.75, 1, tileEase).toFixed(3) + ')';
+          } else {
+            const tx = offset * (1 - tileEase);
+            const scale = lerp(0.55, 1, tileEase);
+            slot.style.opacity = clamp(tileP * 1.35, 0, 1).toFixed(3);
+            slot.style.transform = 'translate3d(' + tx.toFixed(1) + 'px, 0, 0) scale(' + scale.toFixed(3) + ')';
+          }
+        }
+
+        // D. Resume PDF naik & muncul halus
+        const resTop = secResume.getBoundingClientRect().top;
+        const rp = clamp((vh * 0.88 - resTop) / (vh * 0.42), 0, 1);
+        const rEase = easeOutCubic(rp);
+        resumeCta.style.opacity = rEase.toFixed(3);
+        resumeCta.style.transform = 'translate3d(0, ' + ((1 - rEase) * 52).toFixed(1) + 'px, 0)';
+      }
+
+      let rafPending = false;
+      function scheduleUpdate() {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(function () {
+          rafPending = false;
+          updateScrollMotion();
+        });
+      }
+
+      updateScrollMotion();
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', scheduleUpdate);
+
+      // 4. Tombol Resume / PDF
+      const printResume = function () { window.print(); };
+      document.getElementById('btn-view-resume').addEventListener('click', printResume);
+      document.getElementById('btn-footer-resume').addEventListener('click', printResume);
+
+      // 5. Modal Kontak
+      const contactModal = document.getElementById('contact-modal');
+      document.querySelectorAll('[data-open-contact]').forEach(function (btn) {
+        btn.addEventListener('click', function () { contactModal.classList.add('open'); });
+      });
+      document.querySelectorAll('[data-close-contact]').forEach(function (btn) {
+        btn.addEventListener('click', function () { contactModal.classList.remove('open'); });
+      });
+      contactModal.addEventListener('click', function (e) {
+        if (e.target === contactModal) contactModal.classList.remove('open');
+      });
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') contactModal.classList.remove('open');
+      });
+
+      const copyBtn = document.getElementById('btn-copy-email');
+      copyBtn.addEventListener('click', async function () {
+        const email = document.getElementById('email-value').textContent.trim();
+        try {
+          await navigator.clipboard.writeText(email);
+          copyBtn.textContent = 'Tersalin!';
+          setTimeout(function () { copyBtn.textContent = 'Salin Email'; }, 2000);
+        } catch (err) {
+          window.prompt('Salin email secara manual:', email);
+        }
+      });
+    })();
   </script>
 
-  <!-- ============ AVATAR 3D GLOSSY + ANIMASI POSISI SAAT SCROLL ============ -->
+  <!-- ============ AVATAR 3D THREE.JS (BUTUH HTTP/HTTPS SEPERTI VERCEL) ============ -->
   <script type="module">
     import * as THREE from 'three';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-    // Aktifkan baris di bawah jika mau memuat file .glb sendiri:
-    // import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
     const avatarLayer = document.getElementById('avatar-layer');
-    const secIntro = document.getElementById('intro');
     const secExp = document.getElementById('experience');
     const secSkills = document.getElementById('skills');
     const secResume = document.getElementById('resume');
 
-    // Setup Three.js
     const scene = new THREE.Scene();
     const width = avatarLayer.clientWidth || 240;
     const height = avatarLayer.clientHeight || 220;
@@ -1435,119 +1455,78 @@
       avatar.add(cushion);
     });
 
-    /*
-    // --- JIKA MAU GANTI KE FILE .GLB SENDIRI ---
-    // Hapus blok pembuatan mesh karakter di atas, lalu uncomment:
-    const loader = new GLTFLoader();
-    loader.load('./avatar-kamu.glb', (gltf) => {
-      const model = gltf.scene;
-      model.scale.setScalar(1.3);
-      avatar.add(model);
-    });
-    */
-
-    // Lacak kursor
     const pointer = { x: 0, y: 0 };
     window.addEventListener('mousemove', (e) => {
       pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
     });
 
-    // Hitung posisi vertikal avatar berdasarkan section scroll
     function getAvatarTarget() {
       const vh = window.innerHeight;
       const sy = window.scrollY;
       const isMobile = window.innerWidth <= 720;
 
-      // Titik scroll tengah masing-masing bagian
-      const p1 = 0;
-      const p2 = Math.max(secExp.offsetTop + 90, p1 + 1);
-      const p3 = Math.max(secSkills.offsetTop + secSkills.offsetHeight / 2 - vh / 2, p2 + 1);
-      const p4 = Math.max(secResume.offsetTop + secResume.offsetHeight / 2 - vh / 2, p3 + 1);
+      const p2 = Math.max(secExp.offsetTop + 90, 1);
+      const skillsStart = secSkills.offsetTop;
+      const skillsEnd = secSkills.offsetTop + Math.max(secSkills.offsetHeight - vh, 1);
+      const resumeEnd = secResume.offsetTop + Math.max(secResume.offsetHeight - vh, 0);
 
       const lerp = (a, b, t) => a + (b - a) * Math.min(Math.max(t, 0), 1);
 
       if (isMobile) {
-        // Di HP: di atas saat intro, meredup halus saat lewat daftar pengalaman & skill agar teks terbaca
-        if (sy < p2 - vh * 0.35) {
-          return { y: -vh * 0.22, scale: 0.92, opacity: 1 };
-        }
-        if (sy < p4 - vh * 0.35) {
-          return { y: -vh * 0.28, scale: 0.72, opacity: 0.14 };
-        }
+        if (sy < p2 - vh * 0.35) return { y: -vh * 0.22, scale: 0.92, opacity: 1 };
+        if (sy < skillsEnd) return { y: -vh * 0.28, scale: 0.72, opacity: 0.14 };
         return { y: -vh * 0.2, scale: 0.88, opacity: 1 };
       }
 
-      // Di Desktop: persis meniru 4 tahap screenshot dayeon.design/about.html
-      const y1 = -vh * 0.15; // Intro: sedikit di atas tengah (di atas teks besar)
-      const y2 = 0;          // Experience: tepat di tengah
-      const y3 = 0;          // Skills: tepat di tengah bar putih
-      const y4 = -vh * 0.23; // Resume: naik ke atas di atas ikon PDF
-
       if (sy <= p2) {
-        const t = (sy - p1) / (p2 - p1);
-        return { y: lerp(y1, y2, t), scale: lerp(1.0, 0.96, t), opacity: 1 };
+        const t = sy / p2;
+        return { y: lerp(-vh * 0.15, 0, t), scale: lerp(1.0, 0.95, t), opacity: 1 };
       }
-      if (sy <= p3) {
-        const t = (sy - p2) / (p3 - p2);
-        return { y: lerp(y2, y3, t), scale: lerp(0.96, 0.88, t), opacity: 1 };
+      if (sy <= skillsEnd) {
+        return { y: 0, scale: 0.88, opacity: 1 };
       }
-      const t = (sy - p3) / (p4 - p3);
-      return { y: lerp(y3, y4, t), scale: lerp(0.88, 0.92, t), opacity: 1 };
+      const t = (sy - skillsEnd) / Math.max(resumeEnd - skillsEnd, vh * 0.4);
+      return { y: lerp(0, -vh * 0.22, t), scale: lerp(0.88, 0.92, t), opacity: 1 };
     }
 
     let curY = getAvatarTarget().y;
     let curScale = getAvatarTarget().scale;
-
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clock = new THREE.Clock();
     let nextBlink = 2.6;
 
-    function tick(t) {
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
       const target = getAvatarTarget();
-      const smooth = prefersReduced ? 1 : 0.085;
-      curY += (target.y - curY) * smooth;
-      curScale += (target.scale - curScale) * smooth;
+      curY += (target.y - curY) * 0.1;
+      curScale += (target.scale - curScale) * 0.1;
 
       avatarLayer.style.transform = `translate3d(0, ${curY.toFixed(1)}px, 0) scale(${curScale.toFixed(3)})`;
       avatarLayer.style.opacity = String(target.opacity);
 
-      // Avatar menoleh halus mengikuti kursor
       avatar.rotation.y += (pointer.x * 0.5 - avatar.rotation.y) * 0.08;
       avatar.rotation.x += (-pointer.y * 0.25 - avatar.rotation.x) * 0.08;
+      avatar.position.y = Math.sin(t * 1.8) * 0.05;
+      avatar.rotation.z = Math.sin(t * 0.9) * 0.022;
 
-      if (!prefersReduced) {
-        avatar.position.y = Math.sin(t * 1.8) * 0.05;
-        avatar.rotation.z = Math.sin(t * 0.9) * 0.022;
-
-        if (t > nextBlink) {
-          const phase = (t - nextBlink) / 0.16;
-          if (phase < 1) {
-            const sy = 1 - Math.sin(phase * Math.PI) * 0.88;
-            leftEye.scale.y = sy;
-            rightEye.scale.y = sy;
-          } else {
-            leftEye.scale.y = 1;
-            rightEye.scale.y = 1;
-            nextBlink = t + 2.8 + Math.random() * 2.5;
-          }
+      if (t > nextBlink) {
+        const phase = (t - nextBlink) / 0.16;
+        if (phase < 1) {
+          const sy = 1 - Math.sin(phase * Math.PI) * 0.88;
+          leftEye.scale.y = sy;
+          rightEye.scale.y = sy;
+        } else {
+          leftEye.scale.y = 1;
+          rightEye.scale.y = 1;
+          nextBlink = t + 2.8 + Math.random() * 2.5;
         }
       }
 
       renderer.render(scene, camera);
     }
-
-    function animate() {
-      requestAnimationFrame(animate);
-      tick(clock.getElapsedTime());
-    }
-
-    if (prefersReduced) {
-      tick(0);
-      window.addEventListener('scroll', () => tick(0), { passive: true });
-    } else {
-      animate();
-    }
+    animate();
 
     window.addEventListener('resize', () => {
       const nw = avatarLayer.clientWidth || 240;
@@ -1555,7 +1534,6 @@
       camera.aspect = nw / nh;
       camera.updateProjectionMatrix();
       renderer.setSize(nw, nh);
-      if (prefersReduced) tick(0);
     });
   </script>
 </body>
